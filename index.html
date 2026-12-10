@@ -3,125 +3,673 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sơ Đồ Tư Duy Lịch Sử Văn Minh Thế Giới (Đến Văn Minh Hy Lạp Cổ Đại)</title>
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
+  <title>Sơ Đồ Tư Duy Lịch Sử Văn Minh Thế Giới (Bài Mở Đầu – Chương VI)</title>
   <style>
     :root {
-      --bg: #f4f7fb;
-      --surface: #ffffff;
-      --surface-alt: #eef2f8;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --border: #cbd5e1;
-      --root-bg: #1e293b;
-      --root-fg: #ffffff;
+      --bg-light: #eef2f7;
+      --bg-dark: #0b1120;
+      --surface-light: #ffffff;
+      --surface-dark: #111827;
+      --surface-alt-light: #f8fafc;
+      --surface-alt-dark: #1e293b;
+      --text-light: #0f172a;
+      --text-dark: #f8fafc;
+      --muted-light: #475569;
+      --muted-dark: #cbd5e1;
+      --border-light: #cbd5e1;
+      --border-dark: #334155;
+      --hub-bg-light: #1e293b;
+      --hub-bg-dark: #e2e8f0;
+      --hub-fg-light: #ffffff;
+      --hub-fg-dark: #0f172a;
 
-      --b0: #475569; --b0-soft: #f1f5f9; /* Mở đầu */
-      --b1: #b45309; --b1-soft: #fffbeb; /* Bắc Phi - Tây Á */
-      --b2: #be123c; --b2-soft: #fff1f2; /* Ấn Độ */
-      --b3: #c2410c; --b3-soft: #fff7ed; /* Trung Quốc */
-      --b4: #0f766e; --b4-soft: #f0fdfa; /* Đông Nam Á */
-      --b5: #1d4ed8; --b5-soft: #eff6ff; /* Hy Lạp cổ đại */
-    }
-    body.dark {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-alt: #1e293b;
-      --text: #f8fafc;
-      --text-muted: #cbd5e1;
-      --border: #334155;
-      --root-bg: #e2e8f0;
-      --root-fg: #0f172a;
+      --bg: light-dark(var(--bg-light), var(--bg-dark));
+      --surface: light-dark(var(--surface-light), var(--surface-dark));
+      --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
+      --text: light-dark(var(--text-light), var(--text-dark));
+      --muted: light-dark(var(--muted-light), var(--muted-dark));
+      --border: light-dark(var(--border-light), var(--border-dark));
+      --hub-bg: light-dark(var(--hub-bg-light), var(--hub-bg-dark));
+      --hub-fg: light-dark(var(--hub-fg-light), var(--hub-fg-dark));
 
-      --b0: #94a3b8; --b0-soft: #1e293b;
-      --b1: #fbbf24; --b1-soft: #451a03;
-      --b2: #fb7185; --b2-soft: #4c0519;
-      --b3: #fb923c; --b3-soft: #431407;
-      --b4: #2dd4bf; --b4-soft: #042f2e;
-      --b5: #60a5fa; --b5-soft: #172554;
+      /* Chapter accent colors (high-contrast in light & dark) */
+      --c0: light-dark(#475569, #94a3b8); --c0-soft: light-dark(#f1f5f9, #1e293b);
+      --c1: light-dark(#b45309, #fbbf24); --c1-soft: light-dark(#fffbeb, #2c1805);
+      --c2: light-dark(#be123c, #fb7185); --c2-soft: light-dark(#fff1f2, #310914);
+      --c3: light-dark(#c2410c, #fb923c); --c3-soft: light-dark(#fff7ed, #2f1206);
+      --c4: light-dark(#0f766e, #2dd4bf); --c4-soft: light-dark(#f0fdfa, #072623);
+      --c5: light-dark(#7c3aed, #a78bfa); --c5-soft: light-dark(#f5f3ff, #21123d);
+      --c6: light-dark(#1d4ed8, #60a5fa); --c6-soft: light-dark(#eff6ff, #0f1f42);
+
+      color-scheme: light dark;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+      line-height: 1.38;
     }
-    header {
+
+    h1, h2, h3, .sheet-title, .card-title {
+      text-wrap: balance;
+    }
+
+    p, li {
+      text-wrap: pretty;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
+      padding: 10px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      z-index: 20;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
     }
-    .brand { font-weight: 800; font-size: 1rem; margin-right: auto; }
-    .brand span { font-weight: 500; font-size: 0.82rem; color: var(--text-muted); display: block; }
-    .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .brand {
+      margin-right: auto;
+    }
+
+    .brand h1 {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
     input[type="search"] {
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--text);
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       width: 210px;
     }
+
     button {
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
-    button:hover { background: var(--surface-alt); }
-    button.active { background: var(--root-bg); color: var(--root-fg); border-color: var(--root-bg); }
 
-    .workspace {
+    button:hover {
+      background: var(--surface-alt);
+    }
+
+    button.active {
+      background: var(--hub-bg);
+      color: var(--hub-fg);
+      border-color: var(--hub-bg);
+    }
+
+    button.print-btn {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    button.print-btn:hover {
+      background: #1e40af;
+    }
+
+    /* Theme toggle text branching without JS dependency */
+    .theme-opt-dark { display: inline; }
+    .theme-opt-light { display: none; }
+    @media (prefers-color-scheme: dark) {
+      .theme-opt-dark { display: none; }
+      .theme-opt-light { display: inline; }
+    }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-opt-dark { display: none; }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-opt-light { display: inline; }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-opt-dark { display: inline; }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-opt-light { display: none; }
+
+    /* Print sheets container */
+    .sheets-view {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .sheets-view.hidden {
+      display: none;
+    }
+
+    .sheet {
+      width: 283mm;
+      height: 195mm;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      padding: 6.5mm 8mm;
+      display: flex;
+      flex-direction: column;
+      gap: 4mm;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 2.5mm;
+      border-bottom: 2px solid var(--accent, var(--border));
+      flex-shrink: 0;
+    }
+
+    .sheet-title-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sheet-badge {
+      font-size: 9pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 9px;
+      border-radius: 99px;
+      background: var(--accent-soft, var(--surface-alt));
+      color: var(--accent, var(--text));
+      border: 1px solid var(--accent, var(--border));
+    }
+
+    .sheet-title {
+      font-size: 14.5pt;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .sheet-sub {
+      font-size: 8.6pt;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .sheet-page {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .sheet-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5mm;
+    }
+
+    .sheet-hook {
+      flex-shrink: 0;
+      background: var(--accent-soft, var(--surface-alt));
+      border-left: 4px solid var(--accent, var(--border));
+      border-radius: 6px;
+      padding: 2.2mm 3.5mm;
+      font-size: 8.6pt;
+      line-height: 1.35;
+    }
+
+    .sheet-hook strong {
+      color: var(--accent, var(--text));
+    }
+
+    /* Chapter accent helpers */
+    .theme-c0 { --accent: var(--c0); --accent-soft: var(--c0-soft); }
+    .theme-c1 { --accent: var(--c1); --accent-soft: var(--c1-soft); }
+    .theme-c2 { --accent: var(--c2); --accent-soft: var(--c2-soft); }
+    .theme-c3 { --accent: var(--c3); --accent-soft: var(--c3-soft); }
+    .theme-c4 { --accent: var(--c4); --accent-soft: var(--c4-soft); }
+    .theme-c5 { --accent: var(--c5); --accent-soft: var(--c5-soft); }
+    .theme-c6 { --accent: var(--c6); --accent-soft: var(--c6-soft); }
+
+    /* Page 1: Radial Overview */
+    .intro-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5mm;
+      flex-shrink: 0;
+    }
+
+    .intro-pill {
+      background: var(--c0-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--c0);
+      border-radius: 7px;
+      padding: 2.2mm 3.5mm;
+      font-size: 8.3pt;
+    }
+
+    .intro-pill-title {
+      font-weight: 800;
+      font-size: 8.6pt;
+      margin-bottom: 1mm;
+      color: var(--text);
+    }
+
+    .radial-stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 56mm 1fr;
+      align-items: center;
+      gap: 10mm;
+      padding: 1mm 0;
+    }
+
+    .radial-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .radial-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      gap: 3mm;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hub-box {
+      position: relative;
+      z-index: 2;
+      background: var(--hub-bg);
+      color: var(--hub-fg);
+      border-radius: 14px;
+      padding: 5mm 4mm;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+      border: 2px solid var(--hub-bg);
+    }
+
+    .hub-kicker {
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.85;
+      margin-bottom: 1.5mm;
+    }
+
+    .hub-title {
+      font-size: 11.5pt;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 1.5mm;
+    }
+
+    .hub-sub {
+      font-size: 8pt;
+      opacity: 0.9;
+    }
+
+    .ch-node {
+      background: var(--surface);
+      border: 1.8px solid var(--accent);
+      border-radius: 9px;
+      padding: 2.6mm 3.5mm;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .ch-node-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 1.2mm;
+    }
+
+    .ch-node-title {
+      font-size: 9.6pt;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .ch-node-page {
+      font-size: 7.5pt;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .ch-node ul {
+      padding-left: 14px;
+      font-size: 8.1pt;
+      line-height: 1.32;
+    }
+
+    /* Generic Card & Grid Layouts for Sheets 2-7 */
+    .grid-3 {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4mm;
+    }
+
+    .grid-2 {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4mm;
+    }
+
+    .grid-2x2 {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 3.5mm;
+    }
+
+    .grid-ch2 {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5mm;
+    }
+
+    .grid-ch2-top {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 3.5mm;
+      flex: 1.08;
+      min-height: 0;
+    }
+
+    .grid-ch2-bot {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3.5mm;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .grid-ch4 {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5mm;
+    }
+
+    .grid-ch4-top {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 3.5mm;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .grid-ch4-bot {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3.2mm;
+      flex: 1.05;
+      min-height: 0;
+    }
+
+    .card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 3.5px solid var(--accent);
+      border-radius: 8px;
+      padding: 3mm 3.6mm;
+      display: flex;
+      flex-direction: column;
+      gap: 1.6mm;
+      min-height: 0;
+    }
+
+    .card-title {
+      font-size: 9.8pt;
+      font-weight: 800;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 1.2mm;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .card-tag {
+      font-size: 7.4pt;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .card ul {
+      padding-left: 14px;
+      font-size: 8.3pt;
+      line-height: 1.36;
+      display: flex;
+      flex-direction: column;
+      gap: 1.3mm;
+    }
+
+    .card li strong {
+      color: var(--text);
+    }
+
+    .sub-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2mm 2.8mm;
+    }
+
+    .sub-block-title {
+      font-size: 8.4pt;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 0.8mm;
+    }
+
+    .sub-block ul {
+      font-size: 8pt;
+      line-height: 1.32;
+      gap: 0.9mm;
+    }
+
+    .compare-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2.2mm;
+      min-height: 0;
+    }
+
+    .compare-head {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+      border-radius: 7px;
+      padding: 2mm 3mm;
+      font-size: 9.6pt;
+      font-weight: 800;
+      color: var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .compare-grid {
       flex: 1;
       display: grid;
-      grid-template-columns: 1fr 350px;
+      grid-template-rows: repeat(4, 1fr);
+      gap: 2.2mm;
+      min-height: 0;
+    }
+
+    .compare-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 1.8mm 2.8mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .compare-box h3 {
+      font-size: 8.3pt;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 0.7mm;
+    }
+
+    .compare-box p {
+      font-size: 7.9pt;
+      line-height: 1.3;
+    }
+
+    /* Search highlight in sheets */
+    .search-dim {
+      opacity: 0.25;
+      transition: opacity 0.15s;
+    }
+    .search-hit {
+      outline: 2.5px solid #eab308;
+      outline-offset: 1px;
+    }
+    mark {
+      background: #fde047;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    /* Interactive Tree View */
+    .tree-workspace {
+      display: none;
+      height: calc(100vh - 58px);
+      grid-template-columns: 1fr 360px;
       overflow: hidden;
     }
-    @media (max-width: 960px) {
-      .workspace { grid-template-columns: 1fr; grid-template-rows: 1fr 260px; }
+
+    .tree-workspace.active {
+      display: grid;
     }
+
+    @media (max-width: 960px) {
+      .tree-workspace.active {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 270px;
+      }
+    }
+
     .canvas-wrap {
       position: relative;
       overflow: auto;
-      padding: 28px;
+      padding: 26px;
     }
+
     .map-stage {
       position: relative;
       transform-origin: 0 0;
       display: inline-block;
       min-width: 100%;
     }
+
     svg.lines {
       position: absolute;
-      top: 0; left: 0;
+      top: 0;
+      left: 0;
       pointer-events: none;
       overflow: visible;
     }
+
     .tree-row {
       display: flex;
       align-items: center;
-      gap: 40px;
+      gap: 38px;
       position: relative;
       z-index: 2;
     }
+
     .tree-children {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
+
     .node-btn {
       display: inline-flex;
       align-items: center;
@@ -131,41 +679,49 @@
       border: 2px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 600;
       text-align: left;
       max-width: 270px;
       line-height: 1.3;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
-      transition: transform 0.12s, box-shadow 0.12s;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
     }
-    .node-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-    .node-btn.selected { outline: 3px solid #ec4899; outline-offset: 2px; }
-    .node-btn.match { background: #fef08a !important; color: #0f172a !important; }
+
+    .node-btn.selected {
+      outline: 3px solid #ec4899;
+      outline-offset: 2px;
+    }
+
+    .node-btn.match {
+      background: #fef08a !important;
+      color: #0f172a !important;
+    }
+
     .node-btn.root {
-      background: var(--root-bg);
-      color: var(--root-fg);
-      border-color: var(--root-bg);
-      font-size: 1rem;
-      padding: 12px 18px;
-      max-width: 250px;
+      background: var(--hub-bg);
+      color: var(--hub-fg);
+      border-color: var(--hub-bg);
+      font-size: 0.96rem;
+      padding: 12px 16px;
+      max-width: 245px;
     }
-    .node-btn.b0 { border-color: var(--b0); background: var(--b0-soft); }
-    .node-btn.b1 { border-color: var(--b1); background: var(--b1-soft); }
-    .node-btn.b2 { border-color: var(--b2); background: var(--b2-soft); }
-    .node-btn.b3 { border-color: var(--b3); background: var(--b3-soft); }
-    .node-btn.b4 { border-color: var(--b4); background: var(--b4-soft); }
-    .node-btn.b5 { border-color: var(--b5); background: var(--b5-soft); }
+
+    .node-btn.c0 { border-color: var(--c0); background: var(--c0-soft); }
+    .node-btn.c1 { border-color: var(--c1); background: var(--c1-soft); }
+    .node-btn.c2 { border-color: var(--c2); background: var(--c2-soft); }
+    .node-btn.c3 { border-color: var(--c3); background: var(--c3-soft); }
+    .node-btn.c4 { border-color: var(--c4); background: var(--c4-soft); }
+    .node-btn.c5 { border-color: var(--c5); background: var(--c5-soft); }
+    .node-btn.c6 { border-color: var(--c6); background: var(--c6-soft); }
 
     .badge {
       font-size: 0.72rem;
       font-weight: 700;
       padding: 1px 6px;
       border-radius: 99px;
-      background: rgba(15,23,42,0.12);
+      background: rgba(128, 128, 128, 0.18);
       flex-shrink: 0;
     }
-    body.dark .badge { background: rgba(255,255,255,0.18); }
 
     aside.inspector {
       background: var(--surface);
@@ -174,8 +730,9 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
+
     .ins-tag {
       display: inline-block;
       font-size: 0.75rem;
@@ -184,63 +741,739 @@
       padding: 3px 8px;
       border-radius: 6px;
       background: var(--surface-alt);
-      color: var(--text-muted);
+      color: var(--muted);
       width: fit-content;
     }
-    .ins-title { font-size: 1.15rem; font-weight: 800; line-height: 1.3; }
-    .ins-summary { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
-    .ins-list { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 0.9rem; line-height: 1.5; }
+
+    .ins-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .ins-summary {
+      font-size: 0.89rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    .ins-list {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.89rem;
+      line-height: 1.48;
+    }
+
     .ins-hook {
-      background: var(--b1-soft);
-      border-left: 4px solid var(--b1);
-      padding: 10px 12px;
+      background: var(--c1-soft);
+      border-left: 4px solid var(--c1);
+      padding: 9px 12px;
       border-radius: 6px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       line-height: 1.45;
     }
-    .outline-wrap {
+
+    .tree-controls {
       display: none;
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 20px;
-      overflow-y: auto;
-      height: 100%;
+      gap: 6px;
     }
-    .outline-wrap.active { display: block; }
-    .outline-sec {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 14px;
+    .tree-controls.visible {
+      display: inline-flex;
     }
-    .outline-sec h2 { font-size: 1.08rem; margin-bottom: 8px; }
-    .outline-sec h3 { font-size: 0.96rem; margin: 10px 0 4px; color: var(--b5); }
-    .outline-sec ul { padding-left: 20px; font-size: 0.9rem; line-height: 1.55; }
-    .outline-hook { margin-top: 6px; font-size: 0.85rem; color: var(--b1); font-weight: 600; }
-    mark { background: #fde047; color: #0f172a; padding: 0 2px; border-radius: 3px; }
+
+    /* Keep exact A4 landscape dimensions on screen & print so SVG connectors align identically */
+    @media screen and (max-width: 1120px) {
+      .sheets-view {
+        padding: 10px;
+        align-items: flex-start;
+        overflow-x: auto;
+      }
+    }
+
+    /* Print Styles (A4 Landscape, crisp light paper, exact 7 pages) */
+    @page {
+      size: A4 landscape;
+      margin: 7mm;
+    }
+
+    @media print {
+      :root,
+      :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+        color-scheme: light !important;
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-alt: #f8fafc;
+        --text: #0f172a;
+        --muted: #475569;
+        --border: #cbd5e1;
+        --hub-bg: #1e293b;
+        --hub-fg: #ffffff;
+        --c0: #475569; --c0-soft: #f1f5f9;
+        --c1: #b45309; --c1-soft: #fffbeb;
+        --c2: #be123c; --c2-soft: #fff1f2;
+        --c3: #c2410c; --c3-soft: #fff7ed;
+        --c4: #0f766e; --c4-soft: #f0fdfa;
+        --c5: #7c3aed; --c5-soft: #f5f3ff;
+        --c6: #1d4ed8; --c6-soft: #eff6ff;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .toolbar,
+      .tree-workspace {
+        display: none !important;
+      }
+
+      .sheets-view,
+      .sheets-view.hidden {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .sheet {
+        width: 283mm !important;
+        height: 195mm !important;
+        margin: 0 !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 6px !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        break-after: page;
+        page-break-after: always;
+      }
+
+      .sheet:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+
+      .search-dim {
+        opacity: 1 !important;
+      }
+      .search-hit {
+        outline: none !important;
+      }
+    }
   </style>
 </head>
 <body>
-  <header>
+  <header class="toolbar">
     <div class="brand">
-      Sơ Đồ Tư Duy: Lịch Sử Văn Minh Thế Giới (Đến Hy Lạp Cổ Đại)
-      <span>Tổng hợp Giáo trình GS. Vũ Dương Ninh + Toàn bộ Slide bài giảng • Bấm vào từng nhánh để xem chi tiết & mẹo nhớ</span>
+      <h1>Sơ Đồ Tư Duy: Lịch Sử Văn Minh Thế Giới (Bài Mở Đầu – Chương VI)</h1>
+      <p>Theo Giáo trình GS. Vũ Dương Ninh &amp; Slide bài giảng • Ngắn gọn, trực quan, chuẩn in A4 ngang (7 trang)</p>
     </div>
     <div class="controls">
-      <input type="search" id="searchBox" placeholder="Tìm nhanh (VD: số 0, Homer, Tần...)">
-      <button id="btnTree" class="active">Sơ đồ cây</button>
-      <button id="btnOutline">Chế độ ôn nhanh</button>
-      <button id="btnExpand">Mở tất cả</button>
-      <button id="btnCollapse">Thu gọn cấp 1</button>
-      <button id="btnZoomOut">−</button>
-      <button id="btnZoomReset">100%</button>
-      <button id="btnZoomIn">+</button>
-      <button id="btnTheme">Sáng / Tối</button>
+      <input type="search" id="searchBox" placeholder="Tìm nhanh (VD: Inca, số 0, La Mã...)" aria-label="Tìm kiếm nội dung">
+      <button type="button" id="btnSheets" class="active">Sơ đồ in A4 (7 trang)</button>
+      <button type="button" id="btnTree">Sơ đồ cây tương tác</button>
+      <span class="tree-controls" id="treeControls">
+        <button type="button" id="btnExpand">Mở hết</button>
+        <button type="button" id="btnCollapse">Thu gọn</button>
+        <button type="button" id="btnZoomOut" aria-label="Thu nhỏ">−</button>
+        <button type="button" id="btnZoomReset">100%</button>
+        <button type="button" id="btnZoomIn" aria-label="Phóng to">+</button>
+      </span>
+      <button type="button" id="btnTheme" aria-label="Đổi giao diện sáng hoặc tối">
+        <span class="theme-opt-dark">Chuyển nền tối</span>
+        <span class="theme-opt-light">Chuyển nền sáng</span>
+      </button>
+      <button type="button" id="btnPrint" class="print-btn">In / Xuất PDF (A4 ngang)</button>
     </div>
   </header>
 
-  <div class="workspace" id="treeView">
+  <!-- VIEW 1: 7 PRINT-READY A4 LANDSCAPE MIND MAP SHEETS -->
+  <main class="sheets-view" id="sheetsView">
+
+    <!-- TRANG 1: TỔNG QUAN -->
+    <section class="sheet theme-c0" data-sheet="1">
+      <div class="sheet-header">
+        <div class="sheet-title-wrap">
+          <span class="sheet-badge">Trang 1 • Tổng quan</span>
+          <h2 class="sheet-title">Bức Tranh Toàn Cảnh: Bài Mở Đầu &amp; 6 Chương Trọng Tâm</h2>
+        </div>
+        <span class="sheet-page">1 / 7</span>
+      </div>
+      <div class="sheet-body">
+        <div class="intro-strip">
+          <div class="intro-pill">
+            <div class="intro-pill-title">Bài mở đầu (1): Khái niệm Văn hóa – Văn minh</div>
+            <strong>Văn hóa:</strong> tổng thể giá trị vật chất &amp; tinh thần, có từ khi xuất hiện loài người, mang tính dân tộc.<br>
+            <strong>Văn minh:</strong> trình độ phát triển cao của văn hóa, gắn với <strong>Nhà nước + Đô thị + Chữ viết</strong>, tính quốc tế.
+          </div>
+          <div class="intro-pill">
+            <div class="intro-pill-title">Bài mở đầu (2): Hai khu vực văn minh cổ đại</div>
+            <strong>Phương Đông</strong> (cuối TNK IV – III TCN): sông lớn, nông nghiệp tưới tiêu, quân chủ chuyên chế.<br>
+            <strong>Phương Tây</strong> (từ TK VI TCN): biển Địa Trung Hải, thủ công – hàng hải, dân chủ / cộng hòa chủ nô.
+          </div>
+        </div>
+
+        <div class="radial-stage" id="radialStage">
+          <svg class="radial-svg" id="radialSvg" aria-hidden="true"></svg>
+
+          <div class="radial-col">
+            <article class="ch-node theme-c1" data-node="c1">
+              <div class="ch-node-head">
+                <span class="ch-node-title">Ch. I. Bắc Phi &amp; Tây Á</span>
+                <span class="ch-node-page">Trang 2</span>
+              </div>
+              <ul>
+                <li><strong>Ai Cập (sông Nin):</strong> 5 thời kỳ, Kim tự tháp, Papyrus, Dương lịch 365 ngày, ướp xác.</li>
+                <li><strong>Lưỡng Hà (Tigris–Euphrates):</strong> Hình nêm, luật Hammurabi, Vườn treo, cơ số 60.</li>
+                <li><strong>Ả Rập (TK VII):</strong> Đạo Hồi (Koran), <strong>cầu nối tri thức Đông – Tây</strong>.</li>
+              </ul>
+            </article>
+
+            <article class="ch-node theme-c2" data-node="c2">
+              <div class="ch-node-head">
+                <span class="ch-node-title">Ch. II. Ấn Độ cổ – trung đại</span>
+                <span class="ch-node-page">Trang 3</span>
+              </div>
+              <ul>
+                <li><strong>Địa lý &amp; XH:</strong> Sông Ấn – Hằng; 4 đẳng cấp <strong>Varna</strong>; Harappa → Maurya → Gupta → Mogul.</li>
+                <li><strong>Tôn giáo:</strong> <strong>Hindu giáo</strong> (Brahma–Vishnu–Shiva) &amp; <strong>Phật giáo</strong> (Tứ diệu đế, Bát chính đạo).</li>
+                <li><strong>Thành tựu:</strong> Tiếng Phạn, sử thi <em>Mahabharata – Ramayana</em>, <strong>10 chữ số &amp; số 0</strong>, Taj Mahal.</li>
+              </ul>
+            </article>
+
+            <article class="ch-node theme-c3" data-node="c3">
+              <div class="ch-node-head">
+                <span class="ch-node-title">Ch. III. Trung Hoa cổ – trung đại</span>
+                <span class="ch-node-page">Trang 4</span>
+              </div>
+              <ul>
+                <li><strong>Lịch sử:</strong> Hoàng Hà – Trường Giang; Hạ–Thương–Chu → Tần–Hán → Đường–Tống–Nguyên–Minh–Thanh.</li>
+                <li><strong>Văn – Sử – Tư tưởng:</strong> Thơ Đường, <em>Sử Ký</em>, Âm dương – Ngũ hành, <strong>Nho – Đạo – Pháp – Mặc</strong>.</li>
+                <li><strong>Kỹ thuật:</strong> <strong>Tứ đại phát minh</strong> (Giấy, In chữ rời, Thuốc súng, La bàn), Tổ Xung Chi tính π.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="hub-box" id="radialHub">
+            <div class="hub-kicker">Giáo trình GS. Vũ Dương Ninh</div>
+            <div class="hub-title">LỊCH SỬ VĂN MINH THẾ GIỚI</div>
+            <div class="hub-sub">Bài mở đầu → Chương VI<br>(Phương Đông • ĐNA • Châu Mĩ • Phương Tây)</div>
+          </div>
+
+          <div class="radial-col">
+            <article class="ch-node theme-c4" data-node="c4">
+              <div class="ch-node-head">
+                <span class="ch-node-title">Ch. IV. Khu vực Đông Nam Á</span>
+                <span class="ch-node-page">Trang 5</span>
+              </div>
+              <ul>
+                <li><strong>Bản địa:</strong> Nhiệt đới gió mùa, nông nghiệp <strong>lúa nước</strong>, văn hóa Đông Sơn (trống đồng).</li>
+                <li><strong>Tiếp biến:</strong> Tiếp thu chọn lọc <strong>Ấn Độ</strong> (Hindu, Phật, chữ Phạn) &amp; <strong>Trung Hoa</strong> (Việt Nam).</li>
+                <li><strong>Di sản:</strong> Angkor Wat, Borobudur, Thạt Luổng, Mỹ Sơn, chữ Nôm, lễ hội té nước.</li>
+              </ul>
+            </article>
+
+            <article class="ch-node theme-c5" data-node="c5">
+              <div class="ch-node-head">
+                <span class="ch-node-title">Ch. V. Khu vực Trung – Nam Mĩ</span>
+                <span class="ch-node-page">Trang 6</span>
+              </div>
+              <ul>
+                <li><strong>Trung Mĩ:</strong> <strong>Olmec</strong> → <strong>Maya</strong> (chữ tượng hình, cơ số 20 &amp; số 0, lịch 365 ngày) → <strong>Aztec</strong> (Chinampa).</li>
+                <li><strong>Anđes (Nam Mĩ):</strong> Tiền Inca (Chavín, Nazca) → <strong>Đế quốc Inca</strong> (Cuzco, Machu Picchu).</li>
+                <li><strong>Nét độc đáo:</strong> Phát triển độc lập; <strong>dây thắt nút Quipu</strong>, ghép đá không vữa, ruộng bậc thang.</li>
+              </ul>
+            </article>
+
+            <article class="ch-node theme-c6" data-node="c6">
+              <div class="ch-node-head">
+                <span class="ch-node-title">Ch. VI. Hi Lạp &amp; La Mã cổ đại</span>
+                <span class="ch-node-page">Trang 7</span>
+              </div>
+              <ul>
+                <li><strong>Hi Lạp:</strong> Thành bang (Athens, Sparta); 24 chữ cái, Homer, 3 thức cột, Triết học, Olympic.</li>
+                <li><strong>La Mã:</strong> Cộng hòa → Đế quốc; chữ &amp; số Latinh, Colosseum, <strong>Luật La Mã</strong>, Lịch Julius, <strong>Kitô giáo</strong>.</li>
+                <li><strong>Vai trò:</strong> Đặt nền tảng trực tiếp cho văn minh phương Tây hiện đại.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+      <div class="sheet-hook">
+        <strong>Lộ trình nhớ 6 chương:</strong> Bắc Phi &amp; Tây Á (sớm nhất) → Ấn Độ (tôn giáo &amp; số 0) → Trung Hoa (Tứ đại phát minh) → Đông Nam Á (lúa nước &amp; tiếp biến) → Trung–Nam Mĩ (Maya–Aztec–Inca) → Hi Lạp &amp; La Mã (nền phương Tây).
+      </div>
+    </section>
+
+    <!-- TRANG 2: CHƯƠNG I -->
+    <section class="sheet theme-c1" data-sheet="2">
+      <div class="sheet-header">
+        <div class="sheet-title-wrap">
+          <span class="sheet-badge">Chương I</span>
+          <h2 class="sheet-title">Văn Minh Bắc Phi và Tây Á</h2>
+          <span class="sheet-sub">A. Ai Cập cổ đại • B. Lưỡng Hà cổ đại • C. Văn minh Ả Rập</span>
+        </div>
+        <span class="sheet-page">2 / 7</span>
+      </div>
+      <div class="sheet-body">
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-title">
+              <span>A. Ai Cập cổ đại</span>
+              <span class="card-tag">Sông Nin</span>
+            </div>
+            <ul>
+              <li><strong>Địa lý:</strong> Đông Bắc châu Phi, hạ lưu sông Nin; chia <strong>Thượng Ai Cập</strong> (Nam) &amp; <strong>Hạ Ai Cập</strong> (Bắc).</li>
+              <li><strong>5 thời kỳ lịch sử:</strong> <strong>Tảo</strong> (3200–3000 TCN) → <strong>Cổ</strong> (3000–2200, kỷ nguyên Kim tự tháp) → <strong>Trung</strong> → <strong>Tân</strong> (mở rộng) → <strong>Hậu</strong> (bị ngoại tộc thống trị).</li>
+              <li><strong>Chữ viết:</strong> <strong>Chữ tượng hình</strong>, viết trên thân cây giấy <strong>Papyrus</strong>.</li>
+              <li><strong>Kiến trúc – Điêu khắc:</strong> <strong>Kim tự tháp</strong> (Kheops/Khufu), tượng Nhân sư (Sphinx), đền Karnak.</li>
+              <li><strong>Tôn giáo:</strong> Đa thần (thần Mặt Trời Ra, thần Osiris), tin linh hồn bất tử.</li>
+              <li><strong>Khoa học:</strong> <strong>Dương lịch 365 ngày</strong> (12 tháng × 30 ngày + 5 ngày lễ); hình học tính diện tích, <strong>π ≈ 3,16</strong>; y học &amp; <strong>kỹ thuật ướp xác</strong> đỉnh cao.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-title">
+              <span>B. Lưỡng Hà cổ đại</span>
+              <span class="card-tag">Tigris – Euphrates</span>
+            </div>
+            <ul>
+              <li><strong>Địa lý &amp; Cư dân:</strong> Vùng Tây Á giữa 2 sông Tigris &amp; Euphrates; chủ nhân chính: người <strong>Sumer, Babylon, Assyria</strong>.</li>
+              <li><strong>Chữ viết:</strong> <strong>Chữ hình nêm (tiết hình)</strong> khắc trên bảng đất sét nung.</li>
+              <li><strong>Luật pháp (đỉnh cao):</strong> <strong>Bộ luật Hammurabi</strong> (vua Babylon) — bộ luật thành văn cổ đại hoàn chỉnh nhất.</li>
+              <li><strong>Văn học:</strong> Sử thi <strong>Gilgamesh</strong> (khát vọng trường sinh, câu chuyện đại hồng thủy).</li>
+              <li><strong>Kiến trúc:</strong> <strong>Vườn treo Babylon</strong> (1 trong 7 kỳ quan), tháp đền bậc thang <strong>Ziggurat</strong>.</li>
+              <li><strong>Khoa học:</strong> Hệ đếm <strong>cơ số 60</strong> (di sản: 1 giờ = 60 phút, vòng tròn = 360°), giải phương trình bậc 2, âm lịch 12 tháng.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-title">
+              <span>C. Văn minh Ả Rập</span>
+              <span class="card-tag">Trung đại (TK VII)</span>
+            </div>
+            <ul>
+              <li><strong>Lịch sử:</strong> Khởi nguồn từ bán đảo Ả Rập (TK VII), mở rộng thành đế quốc lớn trải dài Á – Âu – Phi (triều Umayyad, Abbasid).</li>
+              <li><strong>Đạo Hồi (Islam):</strong> Do nhà tiên tri <strong>Muhammad</strong> sáng lập; kinh thánh <strong>Koran</strong>, <strong>5 trụ cột</strong> (niềm tin Allah, cầu nguyện 5 lần/ngày, bố thí, nhịn ăn Ramadan, hành hương Mecca).</li>
+              <li><strong>Văn học – Kiến trúc:</strong> Tập truyện <strong>Nghìn lẻ một đêm</strong>; thánh đường mái vòm, họa tiết hình học &amp; thư pháp (cấm vẽ tượng thần).</li>
+              <li><strong>Khoa học – Giáo dục:</strong> Đại số học (<strong>Al-Khwarizmi</strong>), y học (<strong>Ibn Sina / Avicenna</strong>), quang học; các trường ĐH lớn (Baghdad, Cordoba).</li>
+              <li><strong>Vai trò lịch sử:</strong> <strong>Cầu nối Đông – Tây</strong>: truyền chữ số Ấn Độ, giấy &amp; la bàn Trung Quốc, triết học Hy Lạp sang châu Âu.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+      <div class="sheet-hook">
+        <strong>Mẹo nhớ Chương I:</strong> <strong>Ai Cập</strong> (Tảo–Cổ–Trung–Tân–Hậu • Kim tự tháp • Papyrus • Dương lịch • Ướp xác) | <strong>Lưỡng Hà</strong> (Hình nêm • Hammurabi • Vườn treo • Cơ số 60) | <strong>Ả Rập</strong> (Đạo Hồi • Koran • Cầu nối Đông–Tây).
+      </div>
+    </section>
+
+    <!-- TRANG 3: CHƯƠNG II -->
+    <section class="sheet theme-c2" data-sheet="3">
+      <div class="sheet-header">
+        <div class="sheet-title-wrap">
+          <span class="sheet-badge">Chương II</span>
+          <h2 class="sheet-title">Văn Minh Ấn Độ Cổ – Trung Đại</h2>
+          <span class="sheet-sub">I. Tổng quan &amp; Lịch sử • II. Thành tựu chính • III. Nghệ thuật • IV. KHTN • V. Tôn giáo</span>
+        </div>
+        <span class="sheet-page">3 / 7</span>
+      </div>
+      <div class="sheet-body">
+        <div class="grid-ch2">
+          <div class="grid-ch2-top">
+            <article class="card">
+              <div class="card-title">
+                <span>I. Tổng quan &amp; Tiến trình lịch sử</span>
+                <span class="card-tag">Sông Ấn – Sông Hằng</span>
+              </div>
+              <ul>
+                <li><strong>Địa lý:</strong> <em>“Vừa đóng kín vừa cởi mở, vừa thống nhất vừa chia cắt”</em> — Himalaya chắn Đông Bắc, cửa ngõ Tây Bắc mở thông Trung Á; 2 sông lớn: <strong>sông Ấn</strong> &amp; <strong>sông Hằng</strong> (2.510 km, đỉnh Gangotri); gió mùa Tây Nam.</li>
+                <li><strong>Dân cư &amp; Varna:</strong> Người bản địa <strong>Dravida</strong> + <strong>Aryan</strong>; <strong>4 đẳng cấp Varna</strong>: <strong>Brahman</strong> (tăng lữ) → <strong>Kshatriya</strong> (quý tộc, võ sĩ) → <strong>Vaisya</strong> (bình dân) → <strong>Sudra</strong> (phục dịch).</li>
+                <li><strong>Cổ đại:</strong> <strong>Văn minh sông Ấn</strong> (Harappa – Mohenjo Daro, TNK III TCN) → <strong>Thời Veda</strong> (sông Hằng) → <strong>Maurya</strong> (Chandragupta, <strong>Asoka</strong> – đưa Phật giáo thành quốc giáo).</li>
+                <li><strong>Trung đại:</strong> <strong>Gupta</strong> (Hoàng kim văn hóa) → Phân liệt → <strong>Hồi giáo Delhi</strong> → <strong>Mogul</strong> (Akbar, Shah Jahan).</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <div class="card-title">
+                <span>V. Tôn giáo &amp; Triết học</span>
+                <span class="card-tag">Xứ sở tôn giáo</span>
+              </div>
+              <ul>
+                <li><strong>Đặc điểm chung:</strong> Triết học và tôn giáo đan xen; mục tiêu tối cao là <strong>Giải thoát</strong> trên bình diện tinh thần (karma-yoga, prajna-yoga, tín ái).</li>
+                <li><strong>Thế giới quan – Nhân sinh quan:</strong> <strong>Brahman</strong> (Đại ngã – Trimurti: Brahma, Vishnu, Shiva) = <strong>Atman</strong> (Tiểu ngã); thuyết <strong>Karma (Nghiệp)</strong> quyết định Luân hồi.</li>
+                <li><strong>Hindu giáo (TK VIII–XI, ~79,8%):</strong> Phát triển từ Bà-la-môn, 2 phái Vishnu &amp; Shiva, duy trì chặt đẳng cấp <strong>Varna &amp; Jati</strong>.</li>
+                <li><strong>Phật giáo (TK VI TCN):</strong> Thái tử <strong>Tất Đạt Đa</strong> sáng lập, chống bất bình đẳng Varna; cốt lõi: <strong>Nhân – Quả – Duyên</strong>, <strong>Tứ diệu đế</strong> (Khổ–Tập–Diệt–Đạo), <strong>Bát chính đạo</strong>.</li>
+                <li><strong>Tôn giáo khác:</strong> Đạo <strong>Jain</strong> (bất bạo động), đạo <strong>Sikh</strong> (dung hòa Hindu–Hồi), Hồi giáo.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="grid-ch2-bot">
+            <article class="card">
+              <div class="card-title">
+                <span>II. Chữ viết &amp; Văn học</span>
+                <span class="card-tag">Sanskrit</span>
+              </div>
+              <ul>
+                <li><strong>Chữ viết:</strong> Chữ Harappa → <strong>Brahmi</strong> → <strong>Devanagari</strong> (tiếng Phạn <strong>Sanskrit</strong>) — ảnh hưởng sâu tới chữ viết ĐNA.</li>
+                <li><strong>Kinh Veda:</strong> 4 tập (<em>Rig, Sama, Yajur, Atharva</em>).</li>
+                <li><strong>Hai bộ sử thi vĩ đại:</strong> <strong>Mahabharata</strong> (~110.000 câu đôi – bách khoa cổ đại) &amp; <strong>Ramayana</strong> (~24.000 câu đôi – Rama &amp; Sita).</li>
+                <li><strong>Kịch thơ:</strong> <strong>Sakuntala</strong> của <strong>Kalidasa</strong> (thời Gupta).</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <div class="card-title">
+                <span>III. Nghệ thuật – Kiến trúc</span>
+                <span class="card-tag">3 dòng lớn</span>
+              </div>
+              <ul>
+                <li><strong>Đặc trưng:</strong> Gắn tôn giáo; đá hoa cương, hành lang rộng hướng về <strong>sảnh trung tâm</strong>, điêu khắc tỉ mỉ.</li>
+                <li><strong>Kiến trúc Hindu:</strong> Phong cách <strong>Nagara</strong> (Bắc), <strong>Nam Ấn</strong> (Dravida), <strong>Vesara</strong> (Trung).</li>
+                <li><strong>Kiến trúc Phật giáo:</strong> Tháp <strong>Stupa Sanchi</strong> (đặt xá lị), chùa nổi &amp; chùa hang <strong>Ajanta</strong>.</li>
+                <li><strong>Kiến trúc Mogul:</strong> Giao thoa Ba Tư – Ấn – Hồi giáo, kiệt tác lăng <strong>Taj Mahal</strong>.</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <div class="card-title">
+                <span>IV. Khoa học tự nhiên</span>
+                <span class="card-tag">Phát minh số 0</span>
+              </div>
+              <ul>
+                <li><strong>Toán học:</strong> Sáng tạo <strong>10 chữ số</strong> &amp; <strong>số 0</strong> từ quan niệm <em>“Shunya”</em> (trống rỗng); TK VII <strong>Brahmagupta</strong> dùng ký hiệu “o” → <em>Sifr</em> (Ả Rập) → <em>Zephirum</em> → <strong>Zero</strong>; tính <strong>π ≈ 3,1416</strong>.</li>
+                <li><strong>Thiên văn:</strong> Biết <strong>5 hành tinh</strong> (Kim–Mộc–Thủy–Hỏa–Thổ), làm âm lịch, biết Trái Đất tròn.</li>
+                <li><strong>Y học:</strong> <em>Ayurveda</em>; phẫu thuật cắt màng mắt, chắp xương sọ, mổ sỏi thận, mổ đẻ.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+      <div class="sheet-hook">
+        <strong>Mẹo nhớ Chương II:</strong> <strong>2 sông</strong> (Ấn–Hằng) • <strong>4 Varna</strong> • <strong>2 tôn giáo lớn</strong> (Hindu ủng hộ đẳng cấp ↔ Phật giáo chống đẳng cấp) • <strong>3 dòng kiến trúc</strong> (Hindu–Phật–Mogul) • <strong>Số 0</strong> (Shunya → Sifr → Zero).
+      </div>
+    </section>
+
+    <!-- TRANG 4: CHƯƠNG III -->
+    <section class="sheet theme-c3" data-sheet="4">
+      <div class="sheet-header">
+        <div class="sheet-title-wrap">
+          <span class="sheet-badge">Chương III</span>
+          <h2 class="sheet-title">Văn Minh Trung Hoa Cổ – Trung Đại</h2>
+          <span class="sheet-sub">I. Tổng quan &amp; Lịch sử • II. Văn – Sử – Chữ • III. KHTN &amp; Tứ đại phát minh • IV. Tư tưởng</span>
+        </div>
+        <span class="sheet-page">4 / 7</span>
+      </div>
+      <div class="sheet-body">
+        <div class="grid-2x2">
+          <article class="card">
+            <div class="card-title">
+              <span>I. Tự nhiên – Dân cư – Tiến trình lịch sử</span>
+              <span class="card-tag">Hoàng Hà – Trường Giang</span>
+            </div>
+            <ul>
+              <li><strong>Tự nhiên &amp; Dân cư:</strong> <strong>Sông Hoàng Hà</strong> (5.464 km, 1,6 tỷ tấn phù sa/năm – <em>“Nỗi buồn Trung Hoa”</em>) &amp; <strong>Trường Giang</strong> (&gt;6.300 km); người <strong>Hoa – Hạ</strong> (5 dân tộc lớn: Hán, Mãn, Mông, Hồi, Tạng); tiền vỏ sò (<em>bối hóa</em>).</li>
+              <li><strong>Truyền thuyết:</strong> Tam Hoàng (Phục Hy, Nữ Oa, Thần Nông) – Ngũ Đế (Hoàng Đế → Thuấn).</li>
+              <li><strong>Cổ đại:</strong> <strong>Hạ</strong> (TK XXI–XVI TCN, 9 vạc đồng) → <strong>Thương</strong> (Giáp cốt văn) → <strong>Chu</strong> (Tây Chu &amp; Đông Chu: <strong>Xuân Thu – Chiến Quốc</strong>).</li>
+              <li><strong>Trung đại:</strong> <strong>Tần</strong> (221 TCN, Tần Thủy Hoàng thống nhất, Vạn Lý Trường Thành 6.700 km, lăng Ly Sơn 7.000 tượng) → <strong>Hán</strong> (Tây–Đông Hán) → Tam Quốc → Tấn/Tùy (khoa cử) → <strong>Đường</strong> (cực thịnh) → <strong>Tống → Nguyên → Minh → Thanh</strong> (1644–1911).</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-title">
+              <span>II. Chữ viết – Văn học – Sử học</span>
+              <span class="card-tag">Kinh Thi → Đường Thi → Tiểu thuyết</span>
+            </div>
+            <ul>
+              <li><strong>Chữ viết:</strong> <strong>Giáp cốt văn</strong> (Thương) → <strong>Kim văn</strong> (Chu) → <strong>Tiểu triện</strong> (Tần) → <strong>Lệ thư</strong> (Hán) → <strong>Khải thư</strong> (chuẩn mực ngày nay).</li>
+              <li><strong>Văn học:</strong> <strong>Kinh Thi</strong> (Khổng Tử sưu tập); <strong>Thơ Đường</strong> (300 năm, 2.000 nhà thơ, 50.000 bài; 3 đỉnh cao: <strong>Lý Bạch</strong> “Thi Tiên”, <strong>Đỗ Phủ</strong> “Thi Thánh”, <strong>Bạch Cư Dị</strong> “Tỳ Bà Hành”); <strong>Tiểu thuyết Minh – Thanh</strong> (<em>Tam Quốc diễn nghĩa, Thủy Hử, Tây Du Ký, Nho lâm ngoại sử, Hồng Lâu Mộng</em>).</li>
+              <li><strong>Sử học:</strong> Sách <em>Xuân Thu</em> (Khổng Tử); <strong>Sử Ký</strong> (Tư Mã Thiên – chép 3.000 năm); <em>Hán thư, Tam Quốc chí, Hậu Hán thư</em>; tùng thư <em>Vĩnh Lạc Đại Điển</em>, <em>Tứ Khố Toàn Thư</em>.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-title">
+              <span>III. Khoa học tự nhiên &amp; Tứ đại phát minh</span>
+              <span class="card-tag">Đổi thay thế giới</span>
+            </div>
+            <ul>
+              <li><strong>Toán học:</strong> <em>Chu bễ toán kinh</em> (Tây Hán), <em>Cửu chương toán thuật</em> (Đông Hán), <strong>Tổ Xung Chi</strong> tính <strong>π ≈ 3,14159265</strong> (sớm hơn Âu ~1.000 năm), phát minh <strong>bàn tính</strong>.</li>
+              <li><strong>Thiên văn &amp; Y dược:</strong> <strong>Địa động nghi</strong> (Trương Hành – đo động đất); danh y <strong>Hoa Đà</strong> (gây mê), <strong>Lý Thời Trân</strong> (<em>Bản thảo cương mục</em>).</li>
+              <li><strong>Tứ đại phát minh (cực kỳ trọng tâm):</strong>
+                <strong>1. Giấy</strong> (Thái Luân, 105) • <strong>2. Nghề in chữ rời</strong> (Tất Thăng, thời Tống) • <strong>3. Thuốc súng</strong> (luyện đan Đạo gia → quân sự) • <strong>4. La bàn</strong> (kim chỉ nam → thúc đẩy phát kiến địa lý).</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-title">
+              <span>IV. Tư tưởng – Triết học</span>
+              <span class="card-tag">Bách gia chư tử</span>
+            </div>
+            <ul>
+              <li><strong>Triết học vũ trụ:</strong> <strong>Âm – Dương</strong> (2 khí đối lập thống nhất); <strong>Bát Quái</strong> (8 quẻ: Càn trời – Khôn đất quan trọng nhất); <strong>Ngũ Hành</strong> (Kim–Mộc–Thủy–Hỏa–Thổ tương sinh, tương khắc).</li>
+              <li><strong>Nho gia:</strong> <strong>Khổng Tử, Mạnh Tử</strong>, Đổng Trọng Thư; đề cao <strong>Nhân – Lễ – Chính danh</strong>, đức trị, Tam cương Ngũ thường (chi phối Đông Á &amp; Việt Nam).</li>
+              <li><strong>Đạo gia:</strong> <strong>Lão Tử, Trang Tử</strong>; thuyết <strong>Đạo</strong> &amp; <strong>Vô vi</strong> (thuận tự nhiên).</li>
+              <li><strong>Pháp gia:</strong> <strong>Thương Ưởng, Hàn Phi Tử</strong>; chủ trương <strong>Pháp trị</strong> (giúp Tần thống nhất).</li>
+              <li><strong>Mặc gia:</strong> <strong>Mặc Tử</strong>; chủ trương <strong>Kiêm ái</strong> (yêu thương bình đẳng), <strong>Phi công</strong>.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+      <div class="sheet-hook">
+        <strong>Mẹo nhớ Chương III:</strong> <strong>Bài vè triều đại</strong> (Hạ–Thương–Chu / Tần–Hán–Tam Quốc / Tùy–Đường–Tống / Nguyên–Minh–Thanh) • <strong>Tứ đại phát minh</strong> (Giấy – In – Súng – La bàn) • <strong>4 phái tư tưởng</strong> (Nho – Đạo – Pháp – Mặc).
+      </div>
+    </section>
+
+    <!-- TRANG 5: CHƯƠNG IV -->
+    <section class="sheet theme-c4" data-sheet="5">
+      <div class="sheet-header">
+        <div class="sheet-title-wrap">
+          <span class="sheet-badge">Chương IV</span>
+          <h2 class="sheet-title">Văn Minh Khu Vực Đông Nam Á</h2>
+          <span class="sheet-sub">I. Điều kiện tự nhiên • II. Cơ sở hình thành • III. Một số thành tựu văn hóa</span>
+        </div>
+        <span class="sheet-page">5 / 7</span>
+      </div>
+      <div class="sheet-body">
+        <div class="grid-ch4">
+          <div class="grid-ch4-top">
+            <article class="card">
+              <div class="card-title">
+                <span>I. Điều kiện tự nhiên</span>
+                <span class="card-tag">Ngã tư đường</span>
+              </div>
+              <ul>
+                <li><strong>Địa hình:</strong> Gồm <strong>ĐNA lục địa</strong> và <strong>ĐNA hải đảo</strong> (11 quốc gia ngày nay).</li>
+                <li><strong>Khí hậu:</strong> <strong>Nhiệt đới gió mùa</strong> nóng ẩm, mưa nhiều, giàu hệ sinh thái.</li>
+                <li><strong>Sông ngòi:</strong> Nhiều đồng bằng châu thổ màu mỡ gắn với sông lớn (<strong>Mê Kông, Hồng, Irrawaddy, Chao Phraya</strong>).</li>
+                <li><strong>Vị trí chiến lược:</strong> Nằm trên ngã tư đường hàng hải nối <strong>Ấn Độ Dương – Thái Bình Dương</strong> → thuận lợi giao lưu văn hóa Đông – Tây.</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <div class="card-title">
+                <span>II. Cơ sở hình thành nền văn minh Đông Nam Á</span>
+                <span class="card-tag">Bản địa + Tiếp biến</span>
+              </div>
+              <ul>
+                <li><strong>1. Cơ tầng văn hóa bản địa lâu đời (cốt lõi):</strong> Nông nghiệp <strong>trồng lúa nước</strong>, thuần dưỡng trâu bò, kỹ thuật <strong>đúc đồng Đông Sơn</strong> (trống đồng), ở nhà sàn, tục ăn trầu, nhuộm răng, tín ngưỡng phồn thực &amp; thờ cúng tổ tiên.</li>
+                <li><strong>2. Tiếp biến văn hóa có chọn lọc từ bên ngoài:</strong>
+                  <br>• <strong>Ảnh hưởng Ấn Độ</strong> (rõ nét ở hầu hết ĐNA): Hindu giáo, Phật giáo, chữ Phạn, sử thi <em>Ramayana</em>, mô hình kiến trúc đền tháp.
+                  <br>• <strong>Ảnh hưởng Trung Hoa</strong> (đậm nét nhất ở <strong>Việt Nam</strong>): chữ Hán, Nho giáo, thể chế phong kiến, văn học.
+                  <br>• <strong>Điểm chốt:</strong> Tiếp thu nhưng <strong>bản địa hóa</strong> sâu sắc — <em>“hòa nhập chứ không bị đồng hóa”</em>.</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="grid-ch4-bot">
+            <article class="card">
+              <div class="card-title">
+                <span>III.1. Tín ngưỡng – Tôn giáo</span>
+              </div>
+              <ul>
+                <li><strong>Dân gian bản địa:</strong> Thờ tổ tiên, thờ thần tự nhiên, tín ngưỡng phồn thực.</li>
+                <li><strong>Tôn giáo lớn giao thoa:</strong> <strong>Phật giáo</strong> (Thái, Lào, Myanmar, Campuchia, Việt Nam); <strong>Hindu</strong> (Bali, Chămpa xưa); <strong>Hồi giáo</strong> (Indonesia, Malaysia, Brunei); <strong>Công giáo</strong> (Philippines).</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <div class="card-title">
+                <span>III.2. Chữ viết – Văn học</span>
+              </div>
+              <ul>
+                <li><strong>Chữ viết dân tộc:</strong> Dựa trên chữ Phạn Ấn Độ sáng tạo chữ <strong>Khmer, Thái, Lào, Chăm, Miến</strong>; Việt Nam dựa trên chữ Hán sáng tạo <strong>chữ Nôm</strong>.</li>
+                <li><strong>Văn học:</strong> Kho tàng thần thoại, truyện cổ, sử thi dân gian (<em>Đẻ đất đẻ nước</em>, <em>Đăm Săn</em>) &amp; tiếp biến <em>Ramayana</em> (<em>Reamker, Ramakien</em>).</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <div class="card-title">
+                <span>III.3. Kiến trúc – Điêu khắc</span>
+              </div>
+              <ul>
+                <li><strong>Campuchia:</strong> Quần thể <strong>Angkor Wat &amp; Angkor Thom</strong> (kỳ vĩ bậc nhất).</li>
+                <li><strong>Indonesia:</strong> Tháp Phật giáo <strong>Borobudur</strong>.</li>
+                <li><strong>Lào &amp; Myanmar:</strong> Tháp <strong>Thạt Luổng</strong> (Lào), Chùa Vàng <strong>Shwedagon</strong> (Myanmar).</li>
+                <li><strong>Việt Nam:</strong> <strong>Thánh địa Mỹ Sơn</strong> (Chămpa), Hoàng thành Thăng Long, chùa Một Cột.</li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <div class="card-title">
+                <span>III.4. Lễ hội &amp; Phong tục</span>
+              </div>
+              <ul>
+                <li><strong>Lễ hội nông nghiệp:</strong> Lễ cầu mưa, xuống đồng, rước nước.</li>
+                <li><strong>Tết té nước</strong> cầu may mắn: <em>Songkran</em> (Thái), <em>Bunpimay</em> (Lào), <em>Chol Chnam Thmay</em> (Campuchia).</li>
+                <li><strong>Nghệ thuật – Ẩm thực:</strong> Văn hóa cơm – nước mắm; múa rối bóng, hát chèo, tuồng, múa Apsara.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+      <div class="sheet-hook">
+        <strong>Mẹo nhớ Chương IV:</strong> <strong>Đông Nam Á</strong> = <strong>Cốt lõi bản địa</strong> (Lúa nước + Trống đồng Đông Sơn) + <strong>Tiếp biến chọn lọc</strong> (Ấn Độ + Trung Hoa) + <strong>5 kỳ quan kiến trúc</strong> (Angkor – Borobudur – Thạt Luổng – Shwedagon – Mỹ Sơn).
+      </div>
+    </section>
+
+    <!-- TRANG 6: CHƯƠNG V -->
+    <section class="sheet theme-c5" data-sheet="6">
+      <div class="sheet-header">
+        <div class="sheet-title-wrap">
+          <span class="sheet-badge">Chương V</span>
+          <h2 class="sheet-title">Văn Minh Khu Vực Trung – Nam Mĩ</h2>
+          <span class="sheet-sub">I. Các nền văn minh Trung Mĩ • II. Nền văn minh Anđes ở Nam Mĩ (Độc lập trước khi người TBN đến đầu TK XVI)</span>
+        </div>
+        <span class="sheet-page">6 / 7</span>
+      </div>
+      <div class="sheet-body">
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-title">
+              <span>I. Các nền văn minh Trung Mĩ (Mesoamerica)</span>
+              <span class="card-tag">Olmec • Maya • Aztec</span>
+            </div>
+            <div class="sub-block">
+              <div class="sub-block-title">1. Văn minh Olmec (TK XII – IV TCN, Vịnh Mexico)</div>
+              <ul>
+                <li>Được coi là <strong>nền văn minh “mẹ”</strong> ở Trung Mĩ.</li>
+                <li>Nổi tiếng với <strong>những tượng đầu đá khổng lồ</strong>, kỹ thuật chạm khắc đá, bước đầu hình thành lịch pháp và chữ tượng hình sơ khai.</li>
+              </ul>
+            </div>
+            <div class="sub-block">
+              <div class="sub-block-title">2. Văn minh Maya (Đỉnh cao TK III – IX SCN, Yucatán – Guatemala)</div>
+              <ul>
+                <li><strong>Tổ chức xã hội:</strong> Hệ thống thành bang độc lập (Tikal, Palenque, Chichén Itzá); nông nghiệp nương rẫy (trồng ngô, đậu, bí, ca cao).</li>
+                <li><strong>Chữ viết:</strong> Hệ thống <strong>chữ tượng hình</strong> tinh vi bậc nhất châu Mĩ cổ đại.</li>
+                <li><strong>Toán – Thiên văn:</strong> Dùng hệ đếm <strong>cơ số 20</strong> và <strong>phát minh ra số 0 độc lập</strong>; lập <strong>lịch Mặt Trời 365 ngày</strong> cực chính xác &amp; lịch tế lễ 260 ngày.</li>
+                <li><strong>Kiến trúc:</strong> <strong>Kim tự tháp bậc thang</strong> bằng đá đồ sộ kết hợp đền thờ &amp; đài thiên văn.</li>
+              </ul>
+            </div>
+            <div class="sub-block">
+              <div class="sub-block-title">3. Văn minh Toltec &amp; Đế quốc Aztec (TK XIV – 1521, Thung lũng Mexico)</div>
+              <ul>
+                <li>Kinh đô <strong>Tenochtitlán</strong> xây dựng trên hồ Texcoco (nay là Mexico City) với cầu cống, kênh rạch quy hoạch đẹp.</li>
+                <li><strong>Nông nghiệp độc đáo:</strong> Canh tác trên <strong>đảo nổi nhân tạo (Chinampa)</strong>, đạt nhiều vụ/năm.</li>
+                <li>Xây đền tháp thờ Thần Mặt Trời; năm <strong>1521</strong> bị thực dân Tây Ban Nha (Cortés) tiêu diệt.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-title">
+              <span>II. Nền văn minh Anđes ở Nam Mĩ (Dãy Andes)</span>
+              <span class="card-tag">Tiền Inca • Đế quốc Inca</span>
+            </div>
+            <div class="sub-block">
+              <div class="sub-block-title">1. Các nền văn hóa tiền Inca (Peru, Bolivia)</div>
+              <ul>
+                <li><strong>Văn hóa Chavín:</strong> Nền văn minh sớm ở vùng núi Andes, nổi tiếng đền đá &amp; điêu khắc hình báo đốm.</li>
+                <li><strong>Văn hóa Mochica &amp; Nazca:</strong> Mochica giỏi thủy lợi &amp; gốm chân dung; <strong>Nazca</strong> nổi tiếng các <strong>hình vẽ khổng lồ trên sa mạc</strong>.</li>
+                <li><strong>Văn hóa Tiahuanaco (hồ Titicaca) &amp; Chimú:</strong> Kinh thành đất sét lớn Chan Chan, luyện kim đồng – vàng – bạc.</li>
+              </ul>
+            </div>
+            <div class="sub-block">
+              <div class="sub-block-title">2. Đế quốc Inca (Đỉnh cao TK XV – 1533)</div>
+              <ul>
+                <li>Lập quốc gia trung ương tập quyền hùng mạnh dọc dãy Andes (từ Ecuador đến Chile); kinh đô <strong>Cuzco</strong>, thánh địa trên núi <strong>Machu Picchu</strong>.</li>
+                <li>Năm <strong>1532–1533</strong>, bị đội quân Tây Ban Nha (Pizarro) chinh phục.</li>
+              </ul>
+            </div>
+            <div class="sub-block">
+              <div class="sub-block-title">3. Thành tựu độc đáo của văn minh Inca</div>
+              <ul>
+                <li><strong>Ghi chép bằng dây thắt nút Quipu:</strong> Không có chữ viết nhưng dùng dây màu thắt nút để thống kê dân số, thuế, lịch sử.</li>
+                <li><strong>Kỹ thuật xây dựng &amp; giao thông:</strong> <strong>Ghép đá khổng lồ không cần vữa</strong> cực khít chống động đất; mạng lưới <strong>đường lát đá</strong> hàng vạn km &amp; trạm chạy tiếp sức.</li>
+                <li><strong>Nông nghiệp &amp; Tín ngưỡng:</strong> <strong>Ruộng bậc thang</strong> &amp; thủy lợi trên núi (thuần dưỡng <strong>khoai tây</strong>, ngô, lạc đà Llama); thờ <strong>Thần Mặt Trời (Inti)</strong>; biết <strong>phẫu thuật hộp sọ</strong>.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="sheet-hook">
+        <strong>Mẹo nhớ Chương V:</strong> <strong>Trung Mĩ</strong> (Olmec tượng đá → <strong>Maya</strong> chữ tượng hình + số 0 + cơ số 20 + lịch 365 ngày → <strong>Aztec</strong> đảo nổi Chinampa) | <strong>Nam Mĩ / Inca</strong> (Cuzco + Machu Picchu • dây <strong>Quipu</strong> • ghép đá không vữa • ruộng bậc thang khoai tây).
+      </div>
+    </section>
+
+    <!-- TRANG 7: CHƯƠNG VI -->
+    <section class="sheet theme-c6" data-sheet="7">
+      <div class="sheet-header">
+        <div class="sheet-title-wrap">
+          <span class="sheet-badge">Chương VI</span>
+          <h2 class="sheet-title">Văn Minh Hi Lạp và La Mã Cổ Đại</h2>
+          <span class="sheet-sub">Cái nôi văn minh phương Tây • So sánh song song A. Hi Lạp cổ đại &amp; B. La Mã cổ đại</span>
+        </div>
+        <span class="sheet-page">7 / 7</span>
+      </div>
+      <div class="sheet-body">
+        <div class="grid-2">
+          <!-- Cột trái: Hi Lạp -->
+          <div class="compare-col">
+            <div class="compare-head">
+              <span>A. Văn minh Hi Lạp cổ đại</span>
+              <span class="card-tag">Thành bang • Biển Địa Trung Hải</span>
+            </div>
+            <div class="compare-grid">
+              <div class="compare-box">
+                <h3>1. Tổng quan &amp; 4 Thời kỳ lịch sử</h3>
+                <p>Thương nghiệp hàng hải phát triển (<strong>cảng Pi-rê</strong>, tiền đồng hình con cú). <strong>4 thời kỳ:</strong> <strong>Crét–Myxen</strong> (TNK III–XII TCN) → <strong>Homer</strong> (XI–IX TCN) → <strong>Thành bang</strong> (VIII–IV TCN: <strong>Athens</strong> dân chủ chủ nô, <strong>Sparta</strong> quân sự) → <strong>Hy Lạp hóa</strong> (337–30 TCN, Alexander Đại đế).</p>
+              </div>
+              <div class="compare-box">
+                <h3>2. Chữ viết – Văn học – Sử học</h3>
+                <p>Cải tiến chữ Phoenicia thành <strong>24 chữ cái</strong> (nguồn gốc chữ Latinh &amp; Slavơ) và 27 ký tự số. <strong>Thần thoại</strong> (Chaos, Gaia, Prometheus); sử thi <strong>Homer</strong> (<em>Iliat</em> 15.683 câu, <em>Ôđixê</em> 12.110 câu); <strong>Bi kịch</strong> (Etsin – cha đẻ, Sôphôclơ, Ơripit). <strong>Sử học:</strong> <strong>Hêrôđôt</strong> (cha đẻ sử học), Tuyxiđit, Xênôphôn.</p>
+              </div>
+              <div class="compare-box">
+                <h3>3. Kiến trúc – Điêu khắc – KHTN</h3>
+                <p><strong>3 thức cột:</strong> <strong>Đôric</strong> (vuông giản dị) → <strong>Iônic</strong> (cuộn lọn tóc) → <strong>Côranh</strong> (cành lá). Đền <strong>Parthenon</strong>; tượng <strong>Thần Zeus</strong> (Phidias), Vệ nữ Milô, Lực sĩ ném đĩa. <strong>KHTN:</strong> <strong>Talét, Pitago, Ơclit, Acsimet</strong>, y học Hippocrates. Khởi nguồn <strong>Thế vận hội Olympic</strong> (776 TCN).</p>
+              </div>
+              <div class="compare-box">
+                <h3>4. Triết học – Luật pháp &amp; Dân chủ</h3>
+                <p><strong>Triết học:</strong> Duy vật (Thales, Heraclitus – phép biện chứng, Democritus – nguyên tử) &amp; Duy tâm / bách khoa (Socrates, Plato, <strong>Aristotle</strong>). <strong>Luật &amp; Nhà nước:</strong> Luật cổ <strong>Đracông</strong> khắc nghiệt; cải cách dân chủ <strong>Solon → Clisthenes → Pericles</strong> (chỉ áp dụng cho công dân tự do, không cho nô lệ).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cột phải: La Mã -->
+          <div class="compare-col">
+            <div class="compare-head">
+              <span>B. Văn minh La Mã cổ đại</span>
+              <span class="card-tag">Bán đảo Italia • Đế quốc</span>
+            </div>
+            <div class="compare-grid">
+              <div class="compare-box">
+                <h3>1. Tổng quan &amp; 3 Thời kỳ lịch sử</h3>
+                <p>Hình thành trên bán đảo Italia, vươn ra làm chủ toàn bộ Địa Trung Hải. <strong>3 thời kỳ:</strong> <strong>Vương chính</strong> (753–510 TCN) → <strong>Cộng hòa</strong> (509–27 TCN, Viện nguyên lão) → <strong>Đế quốc</strong> (27 TCN–476 SCN, Octavian/Augustus). Năm 395 chia Tây–Đông; Tây La Mã sụp đổ năm <strong>476</strong>.</p>
+              </div>
+              <div class="compare-box">
+                <h3>2. Chữ viết – Văn học – Sử học</h3>
+                <p>Kế thừa chữ Hy Lạp hoàn thiện <strong>bảng chữ cái Latinh</strong> (phổ biến toàn cầu) &amp; hệ <strong>chữ số La Mã</strong> (I, V, X, L, C, D, M). <strong>Văn học</strong> thời Augustus rực rỡ: <strong>Virgil</strong> (<em>Aeneid</em>), Horace, Ovid, hùng biện Cicero. <strong>Sử học:</strong> <strong>Titus Livius</strong>, <strong>Tacitus</strong>, Polybius, Plutarch.</p>
+              </div>
+              <div class="compare-box">
+                <h3>3. Kiến trúc – KHTN – Lịch pháp</h3>
+                <p>Làm chủ kỹ thuật <strong>mái vòm &amp; bê tông</strong>: <strong>Đấu trường Colosseum</strong>, <strong>Đền Pantheon</strong>, Khải hoàn môn, cầu dẫn nước <strong>Aqueduct</strong>, mạng lưới đường lát đá. <strong>KHTN:</strong> Pliny Già, <strong>Ptolemaeus</strong> (thuyết Địa tâm), y học Galenus. Ban hành <strong>Lịch Julius</strong> (365,25 ngày – cơ sở Dương lịch hiện đại).</p>
+              </div>
+              <div class="compare-box">
+                <h3>4. Triết học – Luật pháp – Kitô giáo</h3>
+                <p><strong>Triết học:</strong> Trường phái Duy vật (Lucretius) &amp; <strong>Khắc kỷ (Stoicism)</strong> (Seneca, Marcus Aurelius). <strong>Luật pháp (đóng góp lớn nhất):</strong> <strong>Luật 12 bảng</strong> (450 TCN) &amp; hệ thống <strong>Luật La Mã</strong> (nền tảng luật học phương Tây). <strong>Đạo Kitô</strong> ra đời TK I → Sắc lệnh Milan (313) → quốc giáo cuối TK IV.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sheet-hook">
+        <strong>Mẹo nhớ Chương VI:</strong> <strong>Hi Lạp</strong> (4 thời kỳ • 24 chữ • Homer • 3 thức cột • Talét–Pitago–Ơclit–Acsimet • Dân chủ Athens) ↔ <strong>La Mã</strong> (Cộng hòa–Đế quốc • Chữ &amp; số Latinh • Colosseum–Pantheon • Lịch Julius • <strong>Luật La Mã &amp; Kitô giáo</strong>).
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: INTERACTIVE TREE VIEW -->
+  <div class="tree-workspace" id="treeWorkspace">
     <div class="canvas-wrap" id="canvasWrap">
       <div class="map-stage" id="mapStage">
         <svg class="lines" id="mapLines"></svg>
@@ -250,286 +1483,313 @@
     <aside class="inspector" id="inspector"></aside>
   </div>
 
-  <div class="outline-wrap" id="outlineView"></div>
-
   <script>
     const DATA = {
       id: "root",
       theme: "root",
-      title: "LỊCH SỬ VĂN MINH THẾ GIỚI (ĐẾN HY LẠP CỔ ĐẠI)",
-      tag: "Tổng quan học phần",
-      summary: "Hệ thống hóa kiến thức từ Bài mở đầu qua các nền văn minh phương Đông cổ – trung đại (Ai Cập, Lưỡng Hà, Ả Rập, Ấn Độ, Trung Quốc, Đông Nam Á) đến Văn minh Hy Lạp cổ đại.",
+      title: "LỊCH SỬ VĂN MINH THẾ GIỚI (BÀI MỞ ĐẦU – CHƯƠNG VI)",
+      tag: "Giáo trình GS. Vũ Dương Ninh",
+      summary: "Hệ thống hóa đầy đủ từ Bài mở đầu đến Chương VI (Văn minh Hi Lạp và La Mã cổ đại), kết hợp Slide bài giảng theo dạng ý ngắn gọn dễ ôn tập.",
       bullets: [
-        "Phương Đông cổ đại (cuối TNK IV – đầu TNK III TCN): Ai Cập, Lưỡng Hà, Ấn Độ, Trung Quốc — gắn với các con sông lớn, nông nghiệp tưới tiêu, quân chủ chuyên chế.",
-        "Phương Tây cổ đại (từ TK VI TCN trở đi rõ nét): Hy Lạp, La Mã — gắn với biển Địa Trung Hải, thủ công – thương nghiệp hàng hải, dân chủ/cộng hòa chủ nô.",
-        "Bấm vào bất kỳ ô nào bên trái để đọc trọng tâm và Mẹo nhớ thi vấn đáp."
+        "Phương Đông cổ đại (cuối TNK IV – III TCN): Ai Cập, Lưỡng Hà, Ấn Độ, Trung Hoa — sông lớn, nông nghiệp tưới tiêu, quân chủ chuyên chế.",
+        "Khu vực Đông Nam Á & Trung – Nam Mĩ: các nền văn minh lúa nước bản địa – tiếp biến và văn minh Anh-điêng độc lập (Maya, Aztec, Inca).",
+        "Phương Tây cổ đại (từ TK VI TCN): Hi Lạp & La Mã — biển Địa Trung Hải, hàng hải, dân chủ/cộng hòa chủ nô, nền tảng phương Tây."
       ],
-      hook: "Mẹo nhớ lộ trình 6 nhánh: Mở đầu → Bắc Phi & Tây Á (Nin – Lưỡng Hà – Ả Rập) → Ấn Độ (Ấn – Hằng) → Trung Quốc (Hoàng Hà – Trường Giang) → Đông Nam Á (Lúa nước & tiếp biến) → Hy Lạp cổ đại (Cái nôi phương Tây).",
+      hook: "Mẹo nhớ 6 chương: Bắc Phi–Tây Á → Ấn Độ → Trung Hoa → Đông Nam Á → Trung–Nam Mĩ → Hi Lạp–La Mã.",
       children: [
         {
-          id: "c0", theme: "b0",
-          title: "0. Bài mở đầu: Văn hóa & Văn minh",
-          tag: "Khái niệm nền tảng",
-          summary: "Phân biệt Văn hóa – Văn minh và bức tranh các trung tâm văn minh lớn thời cổ đại.",
+          id: "c0", theme: "c0",
+          title: "0. Bài mở đầu: Khái niệm & Khu vực",
+          tag: "Bài mở đầu",
+          summary: "Phân biệt Văn hóa – Văn minh và khái quát các trung tâm văn minh lớn.",
           bullets: [
-            "Văn hóa: tổng thể giá trị vật chất & tinh thần con người sáng tạo ra, có từ khi xuất hiện loài người, mang tính dân tộc.",
-            "Văn minh: trình độ phát triển cao của văn hóa, gắn với Nhà nước, đô thị, chữ viết; mang tính quốc tế/siêu dân tộc.",
-            "Đặc điểm chung văn minh cổ đại: hầu hết hình thành dọc theo các dòng sông lớn (phương Đông) hoặc ven biển (phương Tây)."
+            "Văn hóa: tổng thể giá trị vật chất & tinh thần, xuất hiện từ khi có loài người, mang tính dân tộc.",
+            "Văn minh: trình độ phát triển cao của văn hóa, gắn với Nhà nước, đô thị, chữ viết; mang tính quốc tế.",
+            "Phương Đông (sông lớn, nông nghiệp) ↔ Phương Tây (biển Địa Trung Hải, thủ công – thương nghiệp hàng hải)."
           ],
-          hook: "Nhớ nhanh: Văn hóa = Bề dày & Bản sắc; Văn minh = Trình độ cao (Nhà nước + Đô thị + Chữ viết)."
+          hook: "Văn hóa = Bề dày bản sắc; Văn minh = Nhà nước + Đô thị + Chữ viết."
         },
         {
-          id: "c1", theme: "b1",
-          title: "1. Văn minh Bắc Phi & Tây Á",
+          id: "c1", theme: "c1",
+          title: "I. Văn minh Bắc Phi & Tây Á",
           tag: "Chương I • Ai Cập – Lưỡng Hà – Ả Rập",
-          summary: "Những nền văn minh sớm nhất nhân loại ở lưu vực sông Nin, Lưỡng Hà và cầu nối văn hóa Ả Rập trung đại.",
-          hook: "Công thức 3 khối: Ai Cập (Kim tự tháp – Papyrus – Ướp xác) | Lưỡng Hà (Hình nêm – Hammurabi – Cơ số 60) | Ả Rập (Đạo Hồi – Cầu nối Đông Tây).",
+          summary: "Những nền văn minh sớm nhất ở lưu vực sông Nin, Lưỡng Hà và văn minh Ả Rập trung đại.",
+          hook: "Ai Cập (Kim tự tháp – Papyrus) | Lưỡng Hà (Hình nêm – Hammurabi – Cơ số 60) | Ả Rập (Đạo Hồi – Cầu nối Đông Tây).",
           children: [
             {
-              id: "c1-1", theme: "b1",
-              title: "Ai Cập cổ đại (Sông Nin)",
-              tag: "Slide Bài 1 + Giáo trình",
-              summary: "Đông Bắc châu Phi, hạ lưu sông Nin (Thượng Ai Cập phía Nam, Hạ Ai Cập phía Bắc); giáp Địa Trung Hải (Bắc), Biển Đỏ (Đông), Sahara (Tây), Nubia (Nam).",
+              id: "c1-a", theme: "c1",
+              title: "A. Ai Cập cổ đại (Sông Nin)",
+              tag: "Slide + Giáo trình",
               bullets: [
-                "5 thời kỳ lịch sử: Tảo vương quốc (3200–3000 TCN) → Cổ vương quốc (3000–2200 TCN, kỷ nguyên Kim tự tháp) → Trung vương quốc (2200–1570 TCN) → Tân vương quốc (1570–1100 TCN, mở rộng) → Hậu vương quốc (suy yếu, bị ngoại tộc thống trị).",
-                "Chữ viết: chữ tượng hình, viết trên giấy Papyrus.",
-                "Kiến trúc – Điêu khắc: Kim tự tháp (Kheops/Khufu), tượng Nhân sư (Sphinx).",
-                "Khoa học: Dương lịch 365 ngày; hình học tính diện tích, π ≈ 3,16; y học & kỹ thuật ướp xác đỉnh cao."
+                "5 thời kỳ: Tảo (3200–3000 TCN) → Cổ (Kim tự tháp) → Trung → Tân → Hậu vương quốc.",
+                "Chữ tượng hình viết trên giấy Papyrus; Kim tự tháp (Kheops), tượng Nhân sư.",
+                "Dương lịch 365 ngày; hình học π ≈ 3,16; y học & kỹ thuật ướp xác đỉnh cao."
               ],
-              hook: "Nhớ 5 thời kỳ Ai Cập: Tảo – Cổ – Trung – Tân – Hậu (Cổ = Kim tự tháp)."
+              hook: "5 thời kỳ: Tảo – Cổ – Trung – Tân – Hậu."
             },
             {
-              id: "c1-2", theme: "b1",
-              title: "Lưỡng Hà cổ đại (Tigris – Euphrates)",
+              id: "c1-b", theme: "c1",
+              title: "B. Lưỡng Hà cổ đại (Tigris – Euphrates)",
               tag: "Giáo trình Vũ Dương Ninh",
-              summary: "Cư dân tiêu biểu: người Sumer, Babylon, Assyria ở vùng Tây Á.",
               bullets: [
-                "Chữ viết: chữ hình nêm (tiết hình) khắc trên bảng đất sét.",
-                "Luật pháp: Bộ luật Hammurabi (Babylon) — bộ luật thành văn cổ hoàn chỉnh nhất.",
-                "Văn học & Kiến trúc: Sử thi Gilgamesh; Vườn treo Babylon, tháp Ziggurat.",
-                "Toán học: hệ đếm cơ số 60 (di sản chia 1 giờ = 60 phút, vòng tròn = 360°)."
+                "Cư dân Sumer, Babylon, Assyria; chữ hình nêm khắc trên bảng đất sét.",
+                "Bộ luật Hammurabi (hoàn chỉnh nhất); sử thi Gilgamesh; Vườn treo Babylon, tháp Ziggurat.",
+                "Toán hệ đếm cơ số 60 (1 giờ = 60 phút, vòng tròn = 360°)."
               ],
-              hook: "Lưỡng Hà nhớ 4 từ khóa: Hình nêm – Hammurabi – Vườn treo – Cơ số 60."
+              hook: "Hình nêm – Hammurabi – Vườn treo – Cơ số 60."
             },
             {
-              id: "c1-3", theme: "b1",
-              title: "Văn minh Ả Rập (Trung đại)",
+              id: "c1-c", theme: "c1",
+              title: "C. Văn minh Ả Rập (Trung đại)",
               tag: "Giáo trình Vũ Dương Ninh",
-              summary: "Hình thành TK VII gắn với sự ra đời của Đạo Hồi (Islam) do nhà tiên tri Muhammad sáng lập.",
               bullets: [
-                "Kinh Koran và 5 trụ cột tín ngưỡng Hồi giáo.",
-                "Vai trò cầu nối Đông – Tây: truyền bá chữ số Ấn Độ, giấy & la bàn Trung Quốc, triết học Hy Lạp sang châu Âu.",
-                "Thành tựu: Nghìn lẻ một đêm; y học (Ibn Sina/Avicenna); đại số học (Al-Khwarizmi); kiến trúc thánh đường mái vòm."
+                "TK VII gắn với Đạo Hồi (Islam) do Muhammad sáng lập, Kinh Koran, 5 trụ cột.",
+                "Cầu nối Đông – Tây: truyền chữ số Ấn Độ, giấy/la bàn Trung Hoa, triết học Hy Lạp sang châu Âu.",
+                "Nghìn lẻ một đêm, đại số (Al-Khwarizmi), y học (Ibn Sina), thánh đường mái vòm."
               ],
-              hook: "Ả Rập = Hồi giáo + Cầu nối tri thức Đông – Tây."
+              hook: "Ả Rập = Đạo Hồi + Cầu nối tri thức Đông – Tây."
             }
           ]
         },
         {
-          id: "c2", theme: "b2",
-          title: "2. Văn minh Ấn Độ cổ – trung đại",
-          tag: "Chương II • Xứ sở tôn giáo & số 0",
-          summary: "Tiểu lục địa Nam Á 'vừa đóng kín vừa cởi mở, vừa thống nhất vừa chia cắt' gắn với sông Ấn và sông Hằng.",
-          hook: "Nhớ nhanh Ấn Độ: 2 dòng sông (Ấn–Hằng) • 4 đẳng cấp (Varna) • 2 tôn giáo lớn (Hindu–Phật) • 3 dòng kiến trúc • Số 0 (Shunya → Zero).",
+          id: "c2", theme: "c2",
+          title: "II. Văn minh Ấn Độ cổ – trung đại",
+          tag: "Chương II • Tôn giáo & Số 0",
+          summary: "Tiểu lục địa Nam Á gắn với sông Ấn – sông Hằng, chế độ đẳng cấp Varna, tôn giáo và toán học.",
+          hook: "2 sông (Ấn–Hằng) • 4 đẳng cấp Varna • Hindu & Phật giáo • 3 dòng kiến trúc • Số 0.",
           children: [
             {
-              id: "c2-1", theme: "b2",
-              title: "Tự nhiên – Xã hội – Lịch sử",
-              tag: "Slide 44–48 + Giáo trình",
+              id: "c2-1", theme: "c2",
+              title: "Tổng quan & Lịch sử",
+              tag: "Slide + Giáo trình",
               bullets: [
-                "Tự nhiên: dãy Himalaya phía Đông Bắc; sông Ấn & sông Hằng (2.510 km từ đỉnh Gangotri); khí hậu 4 mùa, gió mùa Tây Nam.",
-                "Dân cư & Varna: người bản địa Dravida + người Aryan; 4 đẳng cấp Varna (Brahman – Kshatriya – Vaisya – Sudra).",
-                "Kinh tế: nông nghiệp phát triển đỉnh cao thời Maurya (cày lưỡi sắt 3–6 đôi bò kéo, thủy lợi Nhà nước quản lý).",
-                "Lịch sử cổ đại: Văn minh sông Ấn (Harappa – Mohenjo Daro, TNK III–XVIII TCN) → Thời Veda (sông Hằng, TK XIII–VI TCN) → TK VI TCN–320 (Magadha, Maurya: Chandragupta & Asoka).",
-                "Lịch sử trung đại: Gupta (Hoàng kim văn hóa) → Hồi giáo Delhi → Mogul (Akbar, Shah Jahan)."
-              ],
-              hook: "Cổ đại 3 chặng: Sông Ấn (Harappa) → Veda (Sông Hằng) → Maurya (Asoka)."
+                "Địa hình 'vừa đóng kín vừa cởi mở'; Himalaya, sông Ấn & sông Hằng (2.510 km).",
+                "Dravida + Aryan; 4 đẳng cấp Varna (Brahman – Kshatriya – Vaisya – Sudra).",
+                "Cổ đại: Harappa → Veda → Maurya (Chandragupta, Asoka). Trung đại: Gupta → Delhi → Mogul."
+              ]
             },
             {
-              id: "c2-2", theme: "b2",
+              id: "c2-2", theme: "c2",
               title: "Tôn giáo & Triết học",
-              tag: "Slide 34–43 + Giáo trình",
+              tag: "Slide + Giáo trình",
               bullets: [
-                "Đặc điểm chung: triết học và tôn giáo đan xen; mục đích tối cao là Giải thoát trên bình diện tinh thần qua karma-yoga, prajna-yoga, tín ái.",
-                "Thế giới quan: Brahman (Đại ngã – hóa thân Brahma, Vishnu, Shiva) & Atman (Tiểu ngã) → Atman = Brahman.",
-                "Nhân sinh quan: Karma (Nghiệp – nhân quả) quyết định trạng thái tái sinh (luân hồi).",
-                "Hindu giáo (TK VIII–XI, ~79,8%): phát triển từ Bà-la-môn, 2 phái Vishnu & Shiva, duy trì đẳng cấp Varna & Jati.",
-                "Phật giáo (TK VI TCN): Thái tử Tất Đạt Đa (Buddha) sáng lập, chống bất bình đẳng Varna; thuyết Nhân – Quả – Duyên, Tứ diệu đế, Bát chính đạo."
-              ],
-              hook: "Hindu = Ủng hộ đẳng cấp (3 thần); Phật giáo = Chống đẳng cấp (Nhân – Quả – Duyên, Tứ diệu đế)."
+                "Triết học & tôn giáo đan xen, mục tiêu Giải thoát; Brahman (Brahma–Vishnu–Shiva) = Atman; Karma & Luân hồi.",
+                "Hindu giáo (TK VIII–XI, ~79,8%): ủng hộ đẳng cấp Varna & Jati.",
+                "Phật giáo (TK VI TCN, Tất Đạt Đa): chống Varna; Nhân–Quả–Duyên, Tứ diệu đế, Bát chính đạo."
+              ]
             },
             {
-              id: "c2-3", theme: "b2",
-              title: "Chữ viết – Văn học – Kiến trúc – KHTN",
-              tag: "Slide 29–33 + Giáo trình",
+              id: "c2-3", theme: "c2",
+              title: "Văn học – Kiến trúc – KHTN",
+              tag: "Slide + Giáo trình",
               bullets: [
-                "Chữ viết & Văn học: chữ Brahmi → Devanagari (tiếng Phạn Sanskrit); Kinh Veda; 2 sử thi Mahabharata & Ramayana; kịch Sakuntala (Kalidasa).",
-                "Kiến trúc: gắn tôn giáo, đá hoa cương, hành lang rộng hướng về sảnh trung tâm, điêu khắc tỉ mỉ. 3 dòng: Hindu (Nagara, Nam Ấn, Vasara), Phật giáo (Tháp Stupa Sanchi, chùa nổi & chùa hang Ajanta), Mogul (Taj Mahal).",
-                "Toán học: 10 chữ số và phát minh số 0 từ quan niệm 'Shunya' (trống rỗng/Niết bàn); TK VII Brahmagupta dùng ký hiệu 'o' → Sifr (Ả Rập) → Zephirum (Latin) → Zero; π ≈ 3,1416.",
-                "Thiên văn & Y học: biết 5 hành tinh (Kim–Mộc–Thủy–Hỏa–Thổ), âm lịch; phẫu thuật cắt màng mắt, chắp xương sọ, mổ sỏi thận, mổ đẻ."
-              ],
-              hook: "Số 0 đi từ Đông sang Tây: Shunya (Ấn) → Sifr (Ả Rập) → Zephirum (Latin) → Zero (Anh)."
+                "Chữ Brahmi → Devanagari (Sanskrit); Kinh Veda, sử thi Mahabharata & Ramayana, kịch Sakuntala.",
+                "3 dòng kiến trúc: Hindu (Nagara, Nam Ấn, Vesara), Phật giáo (Stupa Sanchi, chùa hang Ajanta), Mogul (Taj Mahal).",
+                "10 chữ số & số 0 (Shunya → Brahmagupta 'o' → Sifr → Zero); π ≈ 3,1416; phẫu thuật y học."
+              ]
             }
           ]
         },
         {
-          id: "c3", theme: "b3",
-          title: "3. Văn minh Trung Quốc cổ – trung đại",
+          id: "c3", theme: "c3",
+          title: "III. Văn minh Trung Hoa cổ – trung đại",
           tag: "Chương III • Hoa – Hạ & Tứ đại phát minh",
-          summary: "Nền văn minh liên tục bậc nhất phương Đông, hình thành trên lưu vực Hoàng Hà và Trường Giang, ảnh hưởng sâu sắc đến Đông Á và Việt Nam.",
-          hook: "Nhớ nhanh TQ: 2 sông (Hoàng Hà–Trường Giang) • Triều đại (Hạ Thương Chu – Tần Hán – Đường Tống Nguyên Minh Thanh) • Văn–Sử–Toán • Tứ đại phát minh • Bách gia chư tử.",
+          summary: "Nền văn minh liên tục trên lưu vực Hoàng Hà và Trường Giang.",
+          hook: "Hạ–Thương–Chu / Tần–Hán / Đường–Tống–Nguyên–Minh–Thanh • Giấy–In–Súng–La bàn.",
           children: [
             {
-              id: "c3-1", theme: "b3",
-              title: "Tự nhiên – Dân cư – Kinh tế",
-              tag: "Slide 22–27",
+              id: "c3-1", theme: "c3",
+              title: "Tự nhiên & Triều đại",
+              tag: "Slide + Giáo trình",
               bullets: [
-                "Sông Hoàng Hà dài 5.464 km, tải 1,6 tỷ tấn phù sa/năm (giàu phù sa nhất thế giới) nhưng hay lũ lụt → gọi là 'Nỗi buồn của Trung Hoa'. Sông Trường Giang dài >6.300 km.",
-                "Dân cư: đông nhất là người Hoa – Hạ (núi Hoa Thiểm Tây, sông Hạ Hồ Bắc); 5 dân tộc đông nhất: Hán, Mãn, Mông, Hồi, Tạng.",
-                "Kinh tế: nông nghiệp là nền tảng; Xuân Thu có công cụ sắt & thủy lợi lớn; thương nghiệp sớm dùng vỏ sò làm tiền (bối hóa 贝货)."
-              ],
-              hook: "Hoàng Hà = 5.464 km • 1,6 tỷ tấn phù sa • 'Nỗi buồn của Trung Hoa'."
+                "Hoàng Hà (5.464 km, 1,6 tỷ tấn phù sa/năm – 'Nỗi buồn Trung Hoa') & Trường Giang (>6.300 km); người Hoa–Hạ; tiền vỏ sò.",
+                "Cổ đại: Tam Hoàng–Ngũ Đế → Hạ → Thương (Giáp cốt) → Chu (Xuân Thu–Chiến Quốc).",
+                "Trung đại: Tần (221 TCN, Vạn Lý Trường Thành, lăng Ly Sơn) → Hán → Tam Quốc → Đường → Tống → Nguyên → Minh → Thanh."
+              ]
             },
             {
-              id: "c3-2", theme: "b3",
-              title: "Các thời kỳ lịch sử",
-              tag: "Slide 11–21, 25",
+              id: "c3-2", theme: "c3",
+              title: "Chữ viết – Văn học – Sử học",
+              tag: "Slide + Giáo trình",
               bullets: [
-                "Truyền thuyết: Tam Hoàng (Phục Hy, Nữ Oa, Thần Nông) – Ngũ Đế (Hoàng Đế, Cao Dương, Đế Cốc, Nghiêu, Thuấn).",
-                "Cổ đại (3 triều): Hạ (TK XXI–XVI TCN, Hạ Khải đúc 9 vạc đồng) → Thương/Ân–Thương (TK XVI–XI TCN, Bàn Canh, Giáp cốt văn) → Chu (Tây Chu & Đông Chu: Xuân Thu – Chiến Quốc).",
-                "Trung đại: Tần (221 TCN, Tần Thủy Hoàng thống nhất, Vạn Lý Trường Thành 6.700 km, lăng Ly Sơn 7.000 tượng đất nung) → Hán (Lưu Bang: Tây Hán – Đông Hán) → Tam Quốc (Ngụy–Thục–Ngô) → Tấn/Nam–Bắc triều/Tùy → Đường (cực thịnh) → Tống (960–1279) → Nguyên (Hốt Tất Liệt) → Minh (Chu Nguyên Chương) → Thanh (người Mãn/Nữ Chân, 1644–1911)."
-              ],
-              hook: "Bài vè triều đại: Hạ – Thương – Chu / Tần – Hán – Tam Quốc / Tùy – Đường – Tống / Nguyên – Minh – Thanh."
+                "Chữ: Giáp cốt → Kim văn → Tiểu triện → Lệ thư → Khải thư.",
+                "Văn học: Kinh Thi; Thơ Đường (Lý Bạch 'Thi Tiên', Đỗ Phủ 'Thi Thánh', Bạch Cư Dị); Tiểu thuyết Minh–Thanh (Tam Quốc, Thủy Hử, Tây Du Ký, Hồng Lâu Mộng).",
+                "Sử học: Xuân Thu, Sử Ký (Tư Mã Thiên), Vĩnh Lạc Đại Điển, Tứ Khố Toàn Thư."
+              ]
             },
             {
-              id: "c3-3", theme: "b3",
-              title: "Văn học – Sử học – Chữ viết",
-              tag: "Slide 03–10 + Giáo trình",
-              bullets: [
-                "Chữ viết: Giáp cốt văn → Kim văn → Tiểu triện → Lệ thư → Khải thư.",
-                "Văn học: Kinh Thi (Khổng Tử sưu tập); Thơ Đường (300 năm, 2.000 nhà thơ, 50.000 bài; 3 đại thụ: Lý Bạch 'Thi Tiên', Đỗ Phủ 'Thi Thánh', Bạch Cư Dị 'Tỳ Bà Hành'); Tiểu thuyết Minh–Thanh (Tam Quốc diễn nghĩa, Thủy Hử, Tây Du Ký, Nho lâm ngoại sử, Hồng Lâu Mộng).",
-                "Sử học: sách Xuân Thu (Khổng Tử); Sử Ký (Tư Mã Thiên – 3.000 năm); Hán thư (Ban Cố), Tam Quốc chí (Trần Thọ), Hậu Hán thư (Phạm Diệp); Minh sử, Vĩnh Lạc Đại Điển, Tứ Khố Toàn Thư."
-              ],
-              hook: "Văn học 3 đỉnh cao: Kinh Thi (Xuân Thu) → Thơ Đường (Lý–Đỗ–Bạch) → Tiểu thuyết (Minh–Thanh)."
-            },
-            {
-              id: "c3-4", theme: "b3",
+              id: "c3-3", theme: "c3",
               title: "KHTN – Tứ đại phát minh – Tư tưởng",
-              tag: "Slide 01–02 + Giáo trình",
+              tag: "Slide + Giáo trình",
               bullets: [
-                "Toán học: Chu bễ toán kinh (Tây Hán), Cửu chương toán thuật (Đông Hán), Tổ Xung Chi (π ≈ 3,14159265), Sư Nhất Hạnh, Giả Hiến, Thẩm Quát, phát minh bàn tính.",
-                "Tứ đại phát minh: Giấy (Thái Luân 105) • Nghề in chữ rời (Tất Thăng thời Tống) • Thuốc súng • La bàn.",
-                "Triết học vũ trụ: Âm – Dương (lưỡng nghi); Bát Quái (8 quẻ: Càn–Khôn quan trọng nhất); Ngũ Hành (Kim–Mộc–Thủy–Hỏa–Thổ tương sinh tương khắc).",
-                "Tư tưởng Xuân Thu – Chiến Quốc: Nho gia (Khổng Tử, Mạnh Tử – Nhân, Lễ, Chính danh); Đạo gia (Lão Tử, Trang Tử – Vô vi); Pháp gia (Thương Ưởng, Hàn Phi Tử – Pháp trị); Mặc gia (Mặc Tử – Kiêm ái)."
-              ],
-              hook: "Tứ đại phát minh: Giấy – In – Súng – Bàn (La bàn) làm thay đổi cả thế giới cận đại!"
+                "Toán: Chu bễ toán kinh, Cửu chương toán thuật, Tổ Xung Chi (π ≈ 3,14159265), bàn tính; Địa động nghi (Trương Hành).",
+                "Tứ đại phát minh: Giấy (Thái Luân), In chữ rời (Tất Thăng), Thuốc súng, La bàn.",
+                "Tư tưởng: Âm–Dương, Bát Quái, Ngũ Hành; Bách gia chư tử (Nho gia – Đạo gia – Pháp gia – Mặc gia)."
+              ]
             }
           ]
         },
         {
-          id: "c4", theme: "b4",
-          title: "4. Văn minh Đông Nam Á",
+          id: "c4", theme: "c4",
+          title: "IV. Văn minh khu vực Đông Nam Á",
           tag: "Chương IV • Bản địa & Tiếp biến",
-          summary: "Nền văn minh lúa nước giàu bản sắc bản địa, tiếp thu có chọn lọc tinh hoa Ấn Độ và Trung Quốc.",
-          bullets: [
-            "Cơ tầng bản địa: nông nghiệp trồng lúa nước, văn hóa Đông Sơn (trống đồng), tín ngưỡng phồn thực, thờ cúng tổ tiên, lễ hội cầu mưa/té nước.",
-            "Tiếp biến văn hóa: ảnh hưởng Ấn Độ (Hindu, Phật giáo, chữ viết gốc Phạn, sử thi Ramayana) ở hầu hết ĐNA; ảnh hưởng Trung Quốc (Nho giáo, chữ Hán → sáng tạo chữ Nôm) đậm nét ở Việt Nam.",
-            "Kiến trúc kỳ vĩ: Angkor Wat – Angkor Thom (Campuchia), Borobudur (Indonesia), Thạt Luổng (Lào), Shwedagon (Myanmar), Thánh địa Mỹ Sơn (Việt Nam)."
-          ],
-          hook: "Đông Nam Á = Cốt lõi bản địa (Lúa nước) + Tiếp biến chọn lọc (Ấn Độ & Trung Quốc) → Không bị đồng hóa."
-        },
-        {
-          id: "c5", theme: "b5",
-          title: "5. Văn minh Hy Lạp cổ đại",
-          tag: "Chương V • Cái nôi văn minh phương Tây",
-          summary: "Phát triển rực rỡ bên bờ Địa Trung Hải với kinh tế hàng hải (cảng Pirê), chế độ dân chủ chủ nô và những đỉnh cao văn học – nghệ thuật – triết học – khoa học.",
-          hook: "Nhớ 7 thành tựu vàng Hy Lạp: Chữ cái (24) • Văn học (Thần thoại – Homer – Bi kịch) • Sử học • 3 thức cột & Tượng • 4 nhà KHTN • Triết học (Duy vật/Duy tâm) • Luật & Dân chủ.",
+          summary: "Văn minh lúa nước nhiệt đới gió mùa, hòa nhập văn hóa Ấn Độ – Trung Hoa nhưng không bị đồng hóa.",
+          hook: "Cốt lõi bản địa (Lúa nước + Đông Sơn) + Tiếp biến chọn lọc (Ấn Độ + Trung Hoa).",
           children: [
             {
-              id: "c5-1", theme: "b5",
-              title: "4 Thời kỳ lịch sử & Kinh tế",
-              tag: "Slide New-17, New-19",
+              id: "c4-1", theme: "c4",
+              title: "Tự nhiên & Cơ sở hình thành",
+              tag: "Giáo trình Vũ Dương Ninh",
               bullets: [
-                "1. Thời kỳ văn hóa Crét – Myxen (TNK III – TK XII TCN).",
-                "2. Thời kỳ Homer (TK XI – IX TCN).",
-                "3. Thời kỳ Thành bang (TK VIII – IV TCN): tiêu biểu Athens (dân chủ chủ nô) & Sparta (quân sự).",
-                "4. Thời kỳ Hy Lạp hóa (337 – 30 TCN): từ Alexander Đại đế đến khi sáp nhập vào đế quốc La Mã.",
-                "Thương nghiệp hàng hải phát triển mạnh: nổi tiếng hải cảng Pi-rê (Piraeus) và đồng tiền cổ Hy Lạp (hình con cú Athena)."
-              ],
-              hook: "4 thời kỳ Hy Lạp: Crét-Myxen → Homer → Thành bang → Hy Lạp hóa."
+                "Lục địa & hải đảo, nhiệt đới gió mùa, sông lớn (Mê Kông, Hồng, Irrawaddy, Chao Phraya).",
+                "Cơ tầng bản địa: lúa nước, trống đồng Đông Sơn, nhà sàn, thờ tổ tiên & phồn thực.",
+                "Tiếp biến chọn lọc từ Ấn Độ (Hindu, Phật, Sanskrit) và Trung Hoa (Việt Nam)."
+              ]
             },
             {
-              id: "c5-2", theme: "b5",
-              title: "Chữ viết & Chữ số",
-              tag: "Slide New-15, New-16",
+              id: "c4-2", theme: "c4",
+              title: "Thành tựu văn hóa tiêu biểu",
+              tag: "Giáo trình Vũ Dương Ninh",
               bullets: [
-                "Cải tiến từ chữ người Phênixi (Phoenicia) thành hệ thống 24 chữ cái (bổ sung nguyên âm).",
-                "Là cơ sở hình thành chữ Latinh và chữ Slavơ đang dùng phổ biến toàn cầu ngày nay.",
-                "Hệ chữ số Hy Lạp cổ dùng 27 ký tự (24 chữ cái + 3 ký tự cổ: digamma ϝ = 6, qoppa ϟ = 90, sampi ϡ = 900) để ghi đơn vị, chục, trăm."
-              ],
-              hook: "Phoenicia → 24 chữ cái Hy Lạp → Chữ Latinh & Slavơ."
+                "Chữ viết dân tộc: Khmer, Thái, Lào, Chăm, Miến, chữ Nôm (Việt Nam).",
+                "Kiến trúc: Angkor Wat & Angkor Thom, Borobudur, Thạt Luổng, Shwedagon, Thánh địa Mỹ Sơn.",
+                "Lễ hội té nước (Songkran, Bunpimay, Chol Chnam Thmay), Tết Nguyên đán, sử thi dân gian."
+              ]
+            }
+          ]
+        },
+        {
+          id: "c5", theme: "c5",
+          title: "V. Văn minh khu vực Trung – Nam Mĩ",
+          tag: "Chương V • Olmec – Maya – Aztec – Inca",
+          summary: "Các nền văn minh độc lập của cư dân bản địa châu Mĩ trước cuộc chinh phục của Tây Ban Nha đầu TK XVI.",
+          hook: "Trung Mĩ (Olmec – Maya số 0 – Aztec Chinampa) | Nam Mĩ (Anđes – Inca: Quipu, ghép đá, ruộng bậc thang).",
+          children: [
+            {
+              id: "c5-1", theme: "c5",
+              title: "I. Các nền văn minh Trung Mĩ",
+              tag: "Olmec • Maya • Aztec",
+              bullets: [
+                "Olmec (TK XII–IV TCN): nền văn minh 'mẹ', nổi tiếng tượng đầu đá khổng lồ.",
+                "Maya (đỉnh cao TK III–IX): thành bang, chữ tượng hình, toán cơ số 20 & số 0 độc lập, lịch 365 ngày, kim tự tháp bậc thang.",
+                "Toltec & Aztec (TK XIV–1521): kinh đô Tenochtitlán trên hồ Texcoco, đảo nổi Chinampa trồng ngô/ca cao."
+              ]
             },
             {
-              id: "c5-3", theme: "b5",
-              title: "Văn học (Thần thoại – Thơ – Kịch)",
-              tag: "Slide New-10, 12, 13, 14",
+              id: "c5-2", theme: "c5",
+              title: "II. Nền văn minh Anđes ở Nam Mĩ",
+              tag: "Tiền Inca • Đế quốc Inca",
               bullets: [
-                "Thần thoại: giải thích tự nhiên, nguồn gốc loài người; các thần nguyên thủy gồm Chaos (hỗn độn), Gaia (đất), Uranus (trời), Tartarus, Eros, Hemera, Nyx, Pontus; Prometheus nặn ra loài người từ đất sét và trộm lửa cho nhân loại.",
-                "Thơ ca (Sử thi): Homer (TK IX TCN) với Iliat (15.683 câu – chiến tranh Hy Lạp–Tơroa) và Ôđixê (12.110 câu – hành trình chiến thắng trở về) — giàu giá trị văn học lẫn lịch sử.",
-                "Kịch (quê hương kịch nói phương Tây): gồm bi kịch & hài kịch; 3 tác giả lớn: Etsin (Aeschylus – 'cha đẻ bi kịch Hy Lạp'), Sôphôclơ (Sophocles), Ơripit (Euripides)."
-              ],
-              hook: "Iliat (15.683 câu) + Ôđixê (12.110 câu) = Homer | Cha đẻ kịch = Etsin."
+                "Tiền Inca: Chavín, Mochica, Nazca (hình vẽ khổng lồ trên sa mạc), Tiahuanaco, Chimú.",
+                "Đế quốc Inca (TK XV–1533): kinh đô Cuzco, thánh địa Machu Picchu; bị Pizarro chinh phục.",
+                "Thành tựu: dây thắt nút Quipu thay chữ viết, ghép đá không vữa chống động đất, đường lát đá, ruộng bậc thang (khoai tây), thờ Thần Mặt Trời Inti."
+              ]
+            }
+          ]
+        },
+        {
+          id: "c6", theme: "c6",
+          title: "VI. Văn minh Hi Lạp & La Mã cổ đại",
+          tag: "Chương VI • Cái nôi phương Tây",
+          summary: "Hai nền văn minh rực rỡ bên bờ Địa Trung Hải, đặt nền tảng trực tiếp cho văn minh châu Âu và thế giới cận – hiện đại.",
+          hook: "Hi Lạp (Dân chủ, Triết học, 3 thức cột, KHTN) ↔ La Mã (Đế quốc, Chữ Latinh, Luật La Mã, Lịch Julius, Kitô giáo).",
+          children: [
+            {
+              id: "c6-a", theme: "c6",
+              title: "A. Văn minh Hi Lạp cổ đại",
+              tag: "Slide + Giáo trình",
+              bullets: [
+                "4 thời kỳ: Crét–Myxen → Homer → Thành bang (Athens, Sparta) → Hy Lạp hóa; cảng Pi-rê.",
+                "24 chữ cái (từ Phoenicia); Thần thoại, sử thi Homer (Iliat, Ôđixê), bi kịch (Etsin, Sôphôclơ, Ơripit); sử học (Hêrôđôt).",
+                "3 thức cột (Đôric–Iônic–Côranh), Parthenon, tượng Zeus; KHTN (Talét, Pitago, Ơclit, Acsimet), Olympic 776 TCN.",
+                "Triết học Duy vật/Duy tâm (Socrates, Plato, Aristotle); Luật Đracông & dân chủ Solon–Clisthenes–Pericles."
+              ]
             },
             {
-              id: "c5-4", theme: "b5",
-              title: "Sử học – Kiến trúc – Điêu khắc",
-              tag: "Slide New-01, 07, 08, 09",
+              id: "c6-b", theme: "c6",
+              title: "B. Văn minh La Mã cổ đại",
+              tag: "Giáo trình Vũ Dương Ninh",
               bullets: [
-                "Sử học (từ TK V TCN tách thành môn riêng): Hêrôđôt (Herodotus – 'Lịch sử chiến tranh Hy–Ba', cha đẻ sử học), Tuyxiđit (Thucydides – 'Lịch sử chiến tranh Pêlôpônêdơ'), Xênôphôn ('Lịch sử Hy Lạp').",
-                "3 thức cột cổ điển: Đôric (TK VII TCN, giản dị phiến vuông) → Iônic (TK V TCN, cột thon, đầu cột cuộn như 2 lọn tóc) → Côranh (TK IV TCN, chạm cành lá cầu kỳ).",
-                "Công trình tiêu biểu: Đền Parthenon (Athens), Đền thờ thần Zeus (Olympia), Đền thờ nữ thần Athena.",
-                "Điêu khắc kiệt tác: Tượng thần Zeus ở Olympia (Phidias, ~435 TCN – 1 trong 7 kỳ quan cổ đại), Tượng Vệ nữ Milô (Venus de Milo), Tượng Lực sĩ ném đĩa, Tượng nữ thần Athena."
-              ],
-              hook: "3 thức cột tăng dần độ cầu kỳ: Đôric (vuông) → Iônic (lọn tóc) → Côranh (cành lá)."
-            },
-            {
-              id: "c5-5", theme: "b5",
-              title: "KHTN – Triết học – Luật pháp & Nhà nước",
-              tag: "Slide New-02, 03, 04, 05, 06",
-              bullets: [
-                "Khoa học tự nhiên (4 đại thụ): Ơclit (tiên đề hình học sơ cấp), Pitago (định lý Pytago, giả thuyết Trái Đất hình cầu từ TK V TCN), Talét (định lý tỉ lệ thức Talét), Acsimet (đòn bẩy, gương cầu lõm, máy bắn đá, lực đẩy Acsimet).",
-                "Triết học (quê hương triết học phương Tây): Duy vật (Thales, Heraclitus – 'ông tổ phép biện chứng', Democritus – thuyết nguyên tử); Duy tâm (Plato, Aristotle).",
-                "Nhà nước & Luật pháp: Bộ luật cổ nhất là luật Đracông (Dracon) rất khắc nghiệt; sau đó nền dân chủ chủ nô hoàn thiện qua cải cách Xôlông (Solon) → Clisten (Clisthenes) → Pêriclêt (Pericles) — chỉ áp dụng cho công dân tự do, không cho nô lệ."
-              ],
-              hook: "4 nhà KHTN: Talét – Pitago – Ơclit – Acsimet | 3 nhà cải cách dân chủ: Solon – Clisthenes – Pericles."
+                "3 thời kỳ: Vương chính → Cộng hòa (509–27 TCN) → Đế quốc (27 TCN–476 SCN).",
+                "Hoàn thiện bảng chữ cái Latinh & chữ số La Mã; văn học Virgil, Horace, Ovid; sử học Titus Livius, Tacitus.",
+                "Kiến trúc mái vòm & bê tông (Colosseum, Pantheon, cầu dẫn nước Aqueduct); Lịch Julius (365,25 ngày).",
+                "Luật 12 bảng & Luật La Mã (nền luật học phương Tây); Triết học Khắc kỷ; sự ra đời của Đạo Kitô."
+              ]
             }
           ]
         }
       ]
     };
 
+    const sheetsView = document.getElementById("sheetsView");
+    const treeWorkspace = document.getElementById("treeWorkspace");
+    const treeControls = document.getElementById("treeControls");
+    const btnSheets = document.getElementById("btnSheets");
+    const btnTree = document.getElementById("btnTree");
+    const searchBox = document.getElementById("searchBox");
+
+    function drawRadialConnectors() {
+      const stage = document.getElementById("radialStage");
+      const svg = document.getElementById("radialSvg");
+      const hub = document.getElementById("radialHub");
+      if (!stage || !svg || !hub) return;
+      const sr = stage.getBoundingClientRect();
+      if (!sr.width || !sr.height) return;
+
+      svg.setAttribute("viewBox", `0 0 ${sr.width} ${sr.height}`);
+      svg.innerHTML = "";
+
+      const hr = hub.getBoundingClientRect();
+      const hubLeftX = hr.left - sr.left;
+      const hubRightX = hr.right - sr.left;
+      const hubCenterY = hr.top + hr.height / 2 - sr.top;
+
+      const strokeMap = {
+        c1: "#b45309",
+        c2: "#be123c",
+        c3: "#c2410c",
+        c4: "#0f766e",
+        c5: "#7c3aed",
+        c6: "#1d4ed8"
+      };
+
+      stage.querySelectorAll(".ch-node").forEach((node) => {
+        const key = node.dataset.node;
+        const nr = node.getBoundingClientRect();
+        const isLeft = nr.left + nr.width / 2 < hr.left + hr.width / 2;
+        const x1 = isLeft ? hubLeftX : hubRightX;
+        const y1 = hubCenterY;
+        const x2 = isLeft ? (nr.right - sr.left) : (nr.left - sr.left);
+        const y2 = nr.top + nr.height / 2 - sr.top;
+        const cx = (x1 + x2) / 2;
+
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}`);
+        path.setAttribute("fill", "none");
+        path.setAttribute("stroke", strokeMap[key] || "#64748b");
+        path.setAttribute("stroke-width", "2.6");
+        path.setAttribute("stroke-linecap", "round");
+        svg.appendChild(path);
+
+        const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        dot.setAttribute("cx", String(x2));
+        dot.setAttribute("cy", String(y2));
+        dot.setAttribute("r", "3.5");
+        dot.setAttribute("fill", strokeMap[key] || "#64748b");
+        svg.appendChild(dot);
+      });
+    }
+
+    /* Interactive Tree Logic */
     let zoom = 1;
     let selectedId = "root";
-    const collapsed = new Set();
     let searchQuery = "";
+    const collapsed = new Set();
 
     const elTreeRoot = document.getElementById("treeRoot");
     const elLines = document.getElementById("mapLines");
     const elStage = document.getElementById("mapStage");
     const elInspector = document.getElementById("inspector");
-    const elOutline = document.getElementById("outlineView");
-    const elTreeView = document.getElementById("treeView");
-
-    function findNode(node, id) {
-      if (node.id === id) return node;
-      if (node.children) {
-        for (const c of node.children) {
-          const found = findNode(c, id);
-          if (found) return found;
-        }
-      }
-      return null;
-    }
 
     function nodeMatches(node, q) {
       if (!q) return false;
@@ -537,12 +1797,12 @@
       return (node.title || "").toLowerCase().includes(s)
         || (node.summary || "").toLowerCase().includes(s)
         || (node.hook || "").toLowerCase().includes(s)
-        || (node.bullets || []).some(b => b.toLowerCase().includes(s));
+        || (node.bullets || []).some((b) => b.toLowerCase().includes(s));
     }
 
     function subtreeMatches(node, q) {
       if (nodeMatches(node, q)) return true;
-      return (node.children || []).some(c => subtreeMatches(c, q));
+      return (node.children || []).some((c) => subtreeMatches(c, q));
     }
 
     function buildNode(node) {
@@ -550,7 +1810,10 @@
       row.className = "tree-row";
 
       const btn = document.createElement("button");
-      btn.className = `node-btn ${node.theme}` + (node.id === selectedId ? " selected" : "") + (searchQuery && nodeMatches(node, searchQuery) ? " match" : "");
+      btn.type = "button";
+      btn.className = `node-btn ${node.theme}`
+        + (node.id === selectedId ? " selected" : "")
+        + (searchQuery && nodeMatches(node, searchQuery) ? " match" : "");
       btn.dataset.id = node.id;
 
       const label = document.createElement("span");
@@ -562,7 +1825,6 @@
         const badge = document.createElement("span");
         badge.className = "badge";
         badge.textContent = isCol ? `+${node.children.length}` : "−";
-        badge.title = "Bấm để thu gọn / mở rộng nhánh";
         badge.onclick = (e) => {
           e.stopPropagation();
           if (collapsed.has(node.id)) collapsed.delete(node.id);
@@ -575,7 +1837,7 @@
       btn.onclick = () => {
         selectedId = node.id;
         renderInspector(node);
-        document.querySelectorAll(".node-btn.selected").forEach(x => x.classList.remove("selected"));
+        document.querySelectorAll(".node-btn.selected").forEach((x) => x.classList.remove("selected"));
         btn.classList.add("selected");
       };
 
@@ -585,19 +1847,24 @@
       if (node.children && node.children.length && !isCol) {
         const col = document.createElement("div");
         col.className = "tree-children";
-        node.children.forEach(c => col.appendChild(buildNode(c)));
+        node.children.forEach((c) => col.appendChild(buildNode(c)));
         row.appendChild(col);
       }
       return row;
     }
 
-    function drawLines() {
+    function drawTreeLines() {
       elLines.innerHTML = "";
       const stageRect = elStage.getBoundingClientRect();
+      if (!stageRect.width) return;
       elLines.setAttribute("width", String(elTreeRoot.scrollWidth + 40));
       elLines.setAttribute("height", String(elTreeRoot.scrollHeight + 40));
 
-      const colors = { b0: "var(--b0)", b1: "var(--b1)", b2: "var(--b2)", b3: "var(--b3)", b4: "var(--b4)", b5: "var(--b5)", root: "var(--border)" };
+      const colors = {
+        c0: "var(--c0)", c1: "var(--c1)", c2: "var(--c2)",
+        c3: "var(--c3)", c4: "var(--c4)", c5: "var(--c5)", c6: "var(--c6)",
+        root: "var(--border)"
+      };
 
       function walk(node) {
         const isCol = collapsed.has(node.id) && !(searchQuery && subtreeMatches(node, searchQuery));
@@ -607,7 +1874,7 @@
         const pr = pBtn.getBoundingClientRect();
         const x1 = (pr.right - stageRect.left) / zoom;
         const y1 = (pr.top + pr.height / 2 - stageRect.top) / zoom;
-        node.children.forEach(child => {
+        node.children.forEach((child) => {
           const cBtn = elTreeRoot.querySelector(`[data-id="${child.id}"]`);
           if (!cBtn) return;
           const cr = cBtn.getBoundingClientRect();
@@ -627,13 +1894,13 @@
     }
 
     function renderInspector(node) {
-      let html = `<div class="ins-tag">${node.tag || "Kiến thức trọng tâm"}</div>`;
+      let html = `<div class="ins-tag">${node.tag || "Trọng tâm"}</div>`;
       html += `<div class="ins-title">${node.title}</div>`;
       if (node.summary) html += `<div class="ins-summary">${node.summary}</div>`;
       if (node.bullets && node.bullets.length) {
-        html += `<ul class="ins-list">${node.bullets.map(b => `<li>${b}</li>`).join("")}</ul>`;
+        html += `<ul class="ins-list">${node.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>`;
       }
-      if (node.hook) html += `<div class="ins-hook">💡 <strong>Mẹo nhớ nhanh:</strong> ${node.hook}</div>`;
+      if (node.hook) html += `<div class="ins-hook"><strong>Mẹo nhớ nhanh:</strong> ${node.hook}</div>`;
       elInspector.innerHTML = html;
     }
 
@@ -641,67 +1908,108 @@
       elTreeRoot.innerHTML = "";
       elTreeRoot.appendChild(buildNode(DATA));
       elStage.style.transform = `scale(${zoom})`;
-      requestAnimationFrame(drawLines);
+      requestAnimationFrame(drawTreeLines);
     }
 
-    function hl(text, q) {
-      if (!q) return text;
-      const esc = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      return text.replace(new RegExp(`(${esc})`, "gi"), "<mark>$1</mark>");
-    }
-
-    function renderOutline() {
-      let html = "";
-      DATA.children.forEach(ch => {
-        if (searchQuery && !subtreeMatches(ch, searchQuery)) return;
-        html += `<div class="outline-sec"><h2>${hl(ch.title, searchQuery)}</h2>`;
-        if (ch.summary) html += `<p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:6px">${hl(ch.summary, searchQuery)}</p>`;
-        if (ch.bullets) html += `<ul>${ch.bullets.map(b => `<li>${hl(b, searchQuery)}</li>`).join("")}</ul>`;
-        if (ch.children) {
-          ch.children.forEach(sub => {
-            if (searchQuery && !subtreeMatches(sub, searchQuery)) return;
-            html += `<h3>${hl(sub.title, searchQuery)}</h3>`;
-            if (sub.summary) html += `<p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:4px">${hl(sub.summary, searchQuery)}</p>`;
-            if (sub.bullets) html += `<ul>${sub.bullets.map(b => `<li>${hl(b, searchQuery)}</li>`).join("")}</ul>`;
-            if (sub.hook) html += `<div class="outline-hook">💡 ${hl(sub.hook, searchQuery)}</div>`;
-          });
+    function filterSheets(query) {
+      const q = query.toLowerCase();
+      document.querySelectorAll(".card, .ch-node, .compare-box, .intro-pill").forEach((el) => {
+        el.classList.remove("search-dim", "search-hit");
+        if (!q) return;
+        if (el.textContent.toLowerCase().includes(q)) {
+          el.classList.add("search-hit");
+        } else {
+          el.classList.add("search-dim");
         }
-        if (ch.hook) html += `<div class="outline-hook">⭐ ${hl(ch.hook, searchQuery)}</div>`;
-        html += `</div>`;
       });
-      elOutline.innerHTML = html || "<p>Không tìm thấy nội dung khớp từ khóa.</p>";
     }
 
-    document.getElementById("searchBox").addEventListener("input", (e) => {
-      searchQuery = e.target.value.trim();
-      renderTree();
-      renderOutline();
+    /* Two-state color-scheme toggle per Modern Web Guidance */
+    const metaScheme = document.querySelector('meta[name="color-scheme"]');
+    const systemDarkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+    function getRenderedScheme() {
+      if (metaScheme.content === "dark" || metaScheme.content === "light") {
+        return metaScheme.content;
+      }
+      return systemDarkQuery.matches ? "dark" : "light";
+    }
+
+    document.getElementById("btnTheme").onclick = () => {
+      const current = getRenderedScheme();
+      const target = current === "dark" ? "light" : "dark";
+      const system = systemDarkQuery.matches ? "dark" : "light";
+      try {
+        if (target === system) {
+          localStorage.removeItem("color-scheme");
+          metaScheme.content = "light dark";
+        } else {
+          localStorage.setItem("color-scheme", target);
+          metaScheme.content = target;
+        }
+      } catch {
+        metaScheme.content = target;
+      }
+    };
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === "color-scheme") {
+        metaScheme.content = (e.newValue === "light" || e.newValue === "dark") ? e.newValue : "light dark";
+      }
     });
-    document.getElementById("btnTree").onclick = () => {
-      elTreeView.style.display = "grid";
-      elOutline.classList.remove("active");
-      document.getElementById("btnTree").classList.add("active");
-      document.getElementById("btnOutline").classList.remove("active");
-      requestAnimationFrame(drawLines);
+
+    btnSheets.onclick = () => {
+      sheetsView.classList.remove("hidden");
+      treeWorkspace.classList.remove("active");
+      treeControls.classList.remove("visible");
+      btnSheets.classList.add("active");
+      btnTree.classList.remove("active");
+      requestAnimationFrame(drawRadialConnectors);
     };
-    document.getElementById("btnOutline").onclick = () => {
-      elTreeView.style.display = "none";
-      elOutline.classList.add("active");
-      document.getElementById("btnOutline").classList.add("active");
-      document.getElementById("btnTree").classList.remove("active");
-      renderOutline();
+
+    btnTree.onclick = () => {
+      sheetsView.classList.add("hidden");
+      treeWorkspace.classList.add("active");
+      treeControls.classList.add("visible");
+      btnTree.classList.add("active");
+      btnSheets.classList.remove("active");
+      requestAnimationFrame(drawTreeLines);
     };
+
     document.getElementById("btnExpand").onclick = () => { collapsed.clear(); renderTree(); };
-    document.getElementById("btnCollapse").onclick = () => { DATA.children.forEach(c => collapsed.add(c.id)); renderTree(); };
+    document.getElementById("btnCollapse").onclick = () => { DATA.children.forEach((c) => collapsed.add(c.id)); renderTree(); };
     document.getElementById("btnZoomIn").onclick = () => { zoom = Math.min(1.5, +(zoom + 0.1).toFixed(2)); renderTree(); };
     document.getElementById("btnZoomOut").onclick = () => { zoom = Math.max(0.6, +(zoom - 0.1).toFixed(2)); renderTree(); };
     document.getElementById("btnZoomReset").onclick = () => { zoom = 1; renderTree(); };
-    document.getElementById("btnTheme").onclick = () => document.body.classList.toggle("dark");
-    window.addEventListener("resize", drawLines);
+    document.getElementById("btnPrint").onclick = () => {
+      drawRadialConnectors();
+      window.print();
+    };
 
-    renderTree();
-    renderInspector(DATA);
-    renderOutline();
+    searchBox.addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim();
+      filterSheets(searchQuery);
+      renderTree();
+    });
+
+    window.addEventListener("resize", () => {
+      drawRadialConnectors();
+      drawTreeLines();
+    });
+    window.matchMedia("print").addEventListener("change", drawRadialConnectors);
+    if (typeof ResizeObserver !== "undefined") {
+      const stageEl = document.getElementById("radialStage");
+      if (stageEl) {
+        new ResizeObserver(drawRadialConnectors).observe(stageEl);
+      }
+    }
+    window.addEventListener("beforeprint", drawRadialConnectors);
+    window.addEventListener("load", drawRadialConnectors);
+    document.addEventListener("DOMContentLoaded", () => {
+      drawRadialConnectors();
+      renderTree();
+      renderInspector(DATA);
+    });
   </script>
 </body>
 </html>
